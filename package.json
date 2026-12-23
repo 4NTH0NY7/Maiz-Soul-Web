@@ -9,9 +9,14 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@splinetool/react-spline": "^4.2.0",
+    "@splinetool/runtime": "^2.0.259",
+    "clsx": "^2.1.1",
+    "motion": "^15.0.3",
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "vanilla-tilt": "^1.8.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

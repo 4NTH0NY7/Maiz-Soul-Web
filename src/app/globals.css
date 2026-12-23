@@ -1,26 +1,97 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Tokens de marca — paleta del manual de identidad de Maíz Soul */
+@theme {
+  --color-maiz: #516331;
+  --color-maiz-deep: #3a4823;
+  --color-cafe: #664229;
+  --color-cafe-deep: #2b1c12;
+  --color-arepa: #f1be71;
+  --color-crema: #f2e2cb;
+  --color-crema-soft: #faf3e8;
+  --color-ink: #24170f;
+
+  --font-display: var(--font-gloock), "Georgia", serif;
+  --font-sans: var(--font-jost), system-ui, sans-serif;
+
+  /* Curvas (Emil Kowalski) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --text-display: clamp(2.75rem, 1.6rem + 5.2vw, 6.75rem);
+  --text-display--line-height: 0.98;
+  --text-title: clamp(2.1rem, 1.4rem + 3vw, 4.25rem);
+  --text-title--line-height: 1.02;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
 
-@media (prefers-color-scheme: dark) {
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--color-crema-soft);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Anillo de foco según la superficie: café sobre fondos claros, arepa sobre oscuros (≥3:1). */
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --focus-ring: var(--color-cafe);
+  }
+  .on-dark {
+    --focus-ring: var(--color-arepa);
+  }
+  :focus-visible {
+    outline: 2.5px solid var(--focus-ring);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--color-arepa);
+    color: var(--color-ink);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Botón: pulsación física, hover solo en punteros finos */
+@utility press {
+  transition-property: transform, background-color, color, box-shadow;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-out);
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Lista horizontal de pestañas sin barra visible */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }

@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Maíz Soul by Tía Yaya · Web
 
-## Getting Started
+Landing bilingüe (ES/EN) del restaurante venezolano Maíz Soul by Tía Yaya, en Smyrna, Tennessee.
 
-First, run the development server:
+Next.js 16 (App Router) · Tailwind CSS 4 · Motion · vanilla-tilt · Spline (opcional).
+
+## Desarrollo
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000 → redirige a /es o /en según el navegador
+npm run build    # build de producción
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Dónde se edita cada cosa
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Qué | Archivo |
+|---|---|
+| Contacto, dirección, horario, escena Spline | `src/data/brand.ts` |
+| Menú, precios, destacados, promoción de los jueves, bebidas de temporada | `src/data/menu.ts` |
+| Instagram | `src/data/social.ts` |
+| Textos de la página en español e inglés | `src/i18n/dictionary.ts` |
+| Colores, tipografías y curvas de animación | `src/app/globals.css` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Pendientes de confirmar
 
-## Learn More
+- Horario (se muestra "Por confirmar").
+- Precios marcados `confirmed: false` en `src/data/menu.ts` (en desarrollo se ven con un punto naranja).
+- Logo oficial en SVG, tipografías Aventi/Kiona con licencia y fotos de los platos.
+- URL de la escena de Spline (`spline.sceneUrl`); sin ella se muestra la ilustración del hero.
 
-To learn more about Next.js, take a look at the following resources:
+## Estructura
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+src/
+  app/[lang]/        layout y página por idioma (es, en)
+  proxy.ts           "/" → /es o /en según Accept-Language
+  components/
+    layout/          Header, Footer, MobileActionBar, Container
+    hero/            Hero, SplineHero, HeroTabletop
+    menu/            MenuTabs, MenuGroupList, FeaturedCard
+    sections/        Alma (momento central), Featured, MenuSection, ...
+    motion/          Reveal, TiltCard, MotionProvider
+    ui/              Button, Logo, CornMark, CornCharacter, DishArt, Price
+  data/              brand, menu, social
+  i18n/              config y diccionario
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Identidad de marca por OnBoard Marketing Solutions.
