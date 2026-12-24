@@ -18,7 +18,7 @@ const es = {
   },
   hero: {
     title: "Sabor venezolano con alma",
-    lead: "Arepas, empanadas, tequeños y café de temporada. Cocina venezolana de casa en 15 N Lowry St, Smyrna.",
+    lead: "Arepas, empanadas, tequeños y café de temporada. Cocina venezolana de casa en 15\u00a0N\u00a0Lowry\u00a0St, Smyrna.",
     menu: "Ver el menú",
     directions: "Cómo llegar",
     callTo: "Llamar al",
@@ -57,6 +57,7 @@ const es = {
   },
   visit: {
     title: "Te esperamos en Smyrna",
+    addressLabel: "Dirección",
     hours: "Horario",
     hoursValue: "Por confirmar",
     phone: "Teléfono",
@@ -93,7 +94,7 @@ const en: Dictionary = {
   },
   hero: {
     title: "Venezuelan food with soul",
-    lead: "Arepas, empanadas, tequeños and seasonal coffee. Home-style Venezuelan cooking at 15 N Lowry St, Smyrna.",
+    lead: "Arepas, empanadas, tequeños and seasonal coffee. Home-style Venezuelan cooking at 15\u00a0N\u00a0Lowry\u00a0St, Smyrna.",
     menu: "See the menu",
     directions: "Get directions",
     callTo: "Call",
@@ -124,7 +125,7 @@ const en: Dictionary = {
     title: "Coffee that changes with the season",
     body: "Every season brings its own coffee menu. Right now: {season}. Ask about chicha too.",
     foot: "Ask at the counter for today's flavors and prices.",
-    caption: "{name}, from the {season} menu.",
+    caption: "{name}, from the menu for {season}.",
   },
   social: {
     lead: "Fresh plates, seasonal specials and the team in the kitchen.",
@@ -132,6 +133,7 @@ const en: Dictionary = {
   },
   visit: {
     title: "Come see us in Smyrna",
+    addressLabel: "Address",
     hours: "Hours",
     hoursValue: "To be confirmed",
     phone: "Phone",

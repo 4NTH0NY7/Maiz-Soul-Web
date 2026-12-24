@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   };
 }
 
-export const viewport: Viewport = { themeColor: brand.colors.maiz };
+export const viewport: Viewport = { themeColor: "#f3eadb" };
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -61,7 +61,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
     <html lang={htmlLang[lang]} className={`${display.variable} ${sans.variable}`}>
       <body>
         <noscript>
-          <style>{`[data-reveal]{opacity:1!important;transform:none!important}[data-draw]{stroke-dasharray:none!important;stroke-dashoffset:0!important}`}</style>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important;filter:none!important}[data-draw]{stroke-dasharray:none!important;stroke-dashoffset:0!important}`}</style>
         </noscript>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <MotionProvider>{children}</MotionProvider>

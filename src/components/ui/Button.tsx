@@ -1,37 +1,38 @@
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-type Variant = "arepa" | "crema" | "ghost-light" | "ghost-dark" | "maiz";
+/**
+ * solid / line: sobre papel. solid-light / line-light: sobre fondos oscuros.
+ * Un solo botón sólido por bloque; el resto, en línea o como enlace de texto.
+ */
+type Variant = "solid" | "line" | "solid-light" | "line-light";
 
 const variants: Record<Variant, string> = {
-  arepa: "bg-arepa text-ink hover:bg-[#f5cb8b]",
-  crema: "bg-crema text-ink hover:bg-crema-soft",
-  maiz: "bg-maiz text-crema hover:bg-maiz-deep",
-  "ghost-light": "text-crema ring-[1.5px] ring-inset ring-crema/70 hover:bg-crema/10",
-  "ghost-dark": "text-ink ring-1 ring-inset ring-ink/30 hover:bg-ink/5",
+  solid: "bg-cafe text-paper hover:bg-maiz-deep",
+  line: "text-cafe ring-1 ring-inset ring-cafe/35 hover:ring-cafe",
+  "solid-light": "bg-crema text-ink hover:bg-paper",
+  "line-light": "text-crema ring-1 ring-inset ring-crema/45 hover:ring-crema",
 };
 
 type ButtonLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   variant?: Variant;
   children: ReactNode;
-  icon?: ReactNode;
 };
 
 /** Enlace con aspecto de botón. La pulsación (scale .97) viene de la utilidad `press`. */
-export function ButtonLink({ variant = "arepa", className, children, icon, ...props }: ButtonLinkProps) {
+export function ButtonLink({ variant = "solid", className, children, ...props }: ButtonLinkProps) {
   const external = props.href?.startsWith("http");
   return (
     <a
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       {...props}
       className={cn(
-        "press inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-6 text-[1.0625rem] font-medium tracking-[0.005em] select-none",
+        "press inline-flex min-h-12 items-center justify-center rounded-full px-7 text-[0.9375rem] font-medium tracking-[0.02em] select-none",
         variants[variant],
         className,
       )}
     >
       {children}
-      {icon ? <span aria-hidden className="-mr-1 flex size-5 items-center justify-center">{icon}</span> : null}
     </a>
   );
 }

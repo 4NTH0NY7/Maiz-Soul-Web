@@ -11,7 +11,7 @@ export function DishArt({ kind, ...props }: SVGProps<SVGSVGElement> & { kind: Di
       viewBox="0 0 140 110"
       fill="none"
       stroke="currentColor"
-      strokeWidth={4.5}
+      strokeWidth={2.5}
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden

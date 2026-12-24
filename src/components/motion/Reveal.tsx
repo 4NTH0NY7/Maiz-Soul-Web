@@ -6,11 +6,11 @@ import type { ReactNode } from "react";
 export const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
 const item: Variants = {
-  hidden: { opacity: 0, y: 14 },
+  hidden: { opacity: 0, y: 10 },
   shown: (delay: number = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.55, ease: EASE_OUT, delay },
+    transition: { duration: 0.7, ease: EASE_OUT, delay },
   }),
 };
 

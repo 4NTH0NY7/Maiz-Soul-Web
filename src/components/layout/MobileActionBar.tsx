@@ -23,7 +23,7 @@ export function MobileActionBar({ dict }: { dict: Dictionary }) {
       data-shown={shown || undefined}
       inert={!shown}
       className={cn(
-        "on-dark fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 flex gap-1.5 rounded-full bg-cafe-deep p-1.5 text-crema shadow-[0_12px_28px_-8px_rgb(0_0_0/0.45)] md:hidden",
+        "on-dark fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 flex gap-1.5 rounded-full bg-cafe p-1.5 text-paper shadow-[0_12px_28px_-10px_rgb(31_23_17/0.45)] md:hidden",
         "translate-y-[calc(100%+1.5rem)] opacity-0 transition-[transform,opacity] duration-300 ease-out",
         "data-shown:translate-y-0 data-shown:opacity-100",
         "motion-reduce:translate-y-0 motion-reduce:transition-opacity",
@@ -35,7 +35,7 @@ export function MobileActionBar({ dict }: { dict: Dictionary }) {
       <a href={brand.maps.url} target="_blank" rel="noopener noreferrer" className={item}>
         {t.directions}
       </a>
-      <a href={brand.contact.phoneHref} className={cn(item, "bg-arepa text-ink")}>
+      <a href={brand.contact.phoneHref} className={cn(item, "bg-paper text-ink")}>
         {t.call}
       </a>
     </nav>

@@ -5,28 +5,29 @@ import type { Dictionary } from "@/i18n/dictionary";
 import { Container } from "@/components/layout/Container";
 import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
+import { BrandMap } from "./BrandMap";
 
 export function Visit({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const t = dict.visit;
-  const link = "inline-flex min-h-11 items-center hover:text-arepa";
+  const link = "link-line inline-flex min-h-11 items-center";
   return (
-    <section id="visita" aria-labelledby="visita-titulo" className="on-dark bg-maiz py-24 text-crema md:py-32">
-      <Container className="grid gap-12 md:grid-cols-[1fr_1.2fr] md:gap-16">
-        <Reveal className="flex flex-col gap-8">
+    <section id="visita" aria-labelledby="visita-titulo" className="border-t border-ink/10 bg-paper py-28 md:py-40">
+      <Container className="grid gap-14 md:grid-cols-[1fr_1.2fr] md:gap-20">
+        <Reveal className="flex flex-col gap-10">
           <h2 id="visita-titulo" className="text-title">
             {t.title}
           </h2>
 
           <address className="flex flex-col gap-1 not-italic">
             <span className="font-display text-[1.75rem] leading-tight">{brand.address.street}</span>
-            <span className="text-[1.125rem]">
+            <span className="text-[1.125rem] text-ink-soft">
               {brand.address.city}, {brand.address.region} {brand.address.postalCode}
             </span>
           </address>
 
-          <dl className="grid max-w-md grid-cols-[auto_1fr] items-center gap-x-8 border-t border-crema/25 pt-4 text-[1.0625rem]">
-            <dt className="py-2.5 text-[0.9375rem] font-medium tracking-[0.01em]">{t.hours}</dt>
-            <dd className="py-2.5">
+          <dl className="grid max-w-md grid-cols-[7rem_1fr] items-center border-t border-ink/15 text-[1.0625rem] [&>*]:border-b [&>*]:border-ink/10">
+            <dt className="py-3 text-[0.9375rem] text-ink-soft">{t.hours}</dt>
+            <dd className="py-3">
               {brand.hours.confirmed && brand.hours.rows.length
                 ? brand.hours.rows.map((r) => (
                     <span key={r.days.en} className="block">
@@ -35,19 +36,19 @@ export function Visit({ lang, dict }: { lang: Locale; dict: Dictionary }) {
                   ))
                 : t.hoursValue}
             </dd>
-            <dt className="text-[0.9375rem] font-medium tracking-[0.01em]">{t.phone}</dt>
+            <dt className="self-stretch py-3 text-[0.9375rem] text-ink-soft">{t.phone}</dt>
             <dd>
               <a href={brand.contact.phoneHref} className={link}>
                 {brand.contact.phone}
               </a>
             </dd>
-            <dt className="text-[0.9375rem] font-medium tracking-[0.01em]">{t.email}</dt>
+            <dt className="self-stretch py-3 text-[0.9375rem] text-ink-soft">{t.email}</dt>
             <dd>
               <a href={brand.contact.emailHref} className={`${link} break-all`}>
                 {brand.contact.email}
               </a>
             </dd>
-            <dt className="text-[0.9375rem] font-medium tracking-[0.01em]">{t.instagram}</dt>
+            <dt className="self-stretch py-3 text-[0.9375rem] text-ink-soft">{t.instagram}</dt>
             <dd>
               <a href={social.instagram.url} target="_blank" rel="noopener noreferrer" className={link}>
                 {social.instagram.handle}
@@ -57,26 +58,17 @@ export function Visit({ lang, dict }: { lang: Locale; dict: Dictionary }) {
 
           <div className="flex flex-wrap gap-3">
             <ButtonLink href={brand.maps.url}>{t.directions}</ButtonLink>
-            <ButtonLink href={brand.contact.phoneHref} variant="ghost-light">
+            <ButtonLink href={brand.contact.phoneHref} variant="line">
               {t.call}
             </ButtonLink>
           </div>
         </Reveal>
 
-        <Reveal delay={0.08} className="relative min-h-[22rem] overflow-hidden rounded-[18px] bg-maiz-deep md:min-h-full">
-          {/* Respaldo visible mientras carga el mapa o si el navegador lo bloquea */}
-          <div className="absolute inset-0 flex flex-col items-start justify-end gap-2 p-6">
-            <span className="font-display text-[1.5rem] leading-tight">{brand.address.oneLine}</span>
-            <a href={brand.maps.url} target="_blank" rel="noopener noreferrer" className={`${link} underline underline-offset-4`}>
-              {t.openMap}
-            </a>
-          </div>
-          <iframe
+        <Reveal delay={0.08}>
+          <BrandMap
             title={`${t.map}: ${brand.address.oneLine}`}
-            src={brand.maps.embed}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            className="relative size-full min-h-[22rem] border-0"
+            openLabel={t.openMap}
+            className="aspect-[4/5] w-full sm:aspect-[4/3] md:aspect-auto md:h-full md:min-h-[34rem]"
           />
         </Reveal>
       </Container>

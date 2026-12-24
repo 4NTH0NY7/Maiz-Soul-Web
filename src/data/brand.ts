@@ -34,7 +34,17 @@ export const brand = {
 
   maps: {
     url: "https://www.google.com/maps/search/?api=1&query=15+N+Lowry+St%2C+Smyrna%2C+TN+37167",
-    embed: "https://www.google.com/maps?q=15+N+Lowry+St,+Smyrna,+TN+37167&output=embed",
+  },
+
+  /**
+   * Mapa propio (MapLibre + OpenStreetMap). Coordenadas de OpenStreetMap para 15 N Lowry St;
+   * si el pin no cae exacto en la puerta, corrige lng/lat aquí.
+   */
+  map: {
+    lng: -86.51994,
+    lat: 35.98341,
+    zoom: 16.2,
+    style: "https://tiles.openfreemap.org/styles/positron",
   },
 
   /** PENDIENTE: el PDF no trae horario. Mientras `confirmed` sea false se muestra "Por confirmar". */

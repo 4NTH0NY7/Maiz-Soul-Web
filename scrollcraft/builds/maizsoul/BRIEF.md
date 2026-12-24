@@ -62,3 +62,28 @@ Mobile: hero planes travel less; peak is NOT pinned on phones (content would not
 Felt: 1 appetite · 2 quiet, then wonder (the line drawing reads clearly as the peak) · 3 craving (dish drawings now, not mascots) · 4 confidence · 5 wink · 6 intimacy · 7 belonging (shorter band) · 8 resolve.
 Diff: matches the intended curve. Changed after review: section 7 was dead air, now a compact band; mascot faces reduced to the peak panels and the promo wink.
 Not verified: a real phone (headless Chrome only).
+
+## Redesign 2026-12-23: quiet luxury café (self-authored under explicit creative delegation)
+
+User: "Podemos hacerlo mas elegante y minimalista? Puesto que el negocio en si es un café pero de esos algo para ricos" and "eres el lider del proyecto y debes garantizar una buena imagen de la web."
+
+- Ground: paper #fbf8f2 and ink #1f1711. Green #516331 is the only accent. Arepa appears only as the corn kernel fill. There is one dark moment, the coffee section.
+- Removed: the corn characters with faces, the Wing Thursdays band (the promo stays as a note on Wings in the menu), the tabletop hero with drag, the colored featured cards and the full-bleed color bands.
+- Hero: a typographic title page with a fine-line corn (slow parallax) and a facts row (address, phone, Instagram).
+- Peak: kept. It is drawn with a thinner stroke, and the three lit panels became three line corns that light up in green.
+- Featured: carte rows (drawing, name, line, price). Menu: an editorial carte with prices written without "$" and text tabs with a sliding green underline.
+
+### Revisión 2 (mismo día): "se siente muy simple. Solo pedi elegante y minimalista no simple"
+- The surfaces now alternate: deep-green hero, crema peak, paper ribbon, green featured section, paper menu, dark café, paper social section, crema visit section and dark footer.
+- Paper grain covers the whole page.
+- Hero: an arch of light, echoing the dining-room panels. It opens with a clip-path on load and is built from three parallax planes.
+- DishRibbon: the house dishes in large type, moved sideways by scroll.
+- Café: the photo sits in an arch with a thin outline frame.
+- Visit: a stationery card with an inner frame.
+- Footer: a full-width signature, used once.
+
+### Revisión 3 (2026-12-24): "estas creando mucho ruido visual... que predomine el color crema... que se vea cara. Y lo del mapa que sea personalizado no con el de google"
+- Taste-skill style draw: the "library" direction (one leading work; the names carry the composition). Its suggested font (Figtree) was not used because the brand fonts take precedence.
+- The whole page now sits on one cream ground (#f3eadb), with sections separated by space and hairlines. The grain, the dish ribbon, the green and dark bands and the shadows were removed.
+- The hero keeps its tone-on-tone arch.
+- Map: MapLibre with OpenStreetMap data (OpenFreeMap). The positron style is recolored to the brand palette, the pin is green with a label in Gloock, and cooperative gestures are on. If the map cannot load, a card with the address and the directions link stays in its place.

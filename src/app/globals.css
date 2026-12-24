@@ -1,15 +1,21 @@
 @import "tailwindcss";
 
-/* Tokens de marca — paleta del manual de identidad de Maíz Soul */
+/* Tokens de marca: paleta del manual de identidad de Maíz Soul, usada con contención.
+   Un solo fondo crema. Verde y café a partes iguales: el verde en títulos, maíces y mapa;
+   el café tostado en botones, dibujos de platos, precios y firma. El amarillo arepa, solo los granos. */
 @theme {
   --color-maiz: #516331;
   --color-maiz-deep: #3a4823;
   --color-cafe: #664229;
-  --color-cafe-deep: #2b1c12;
+  --color-cafe-deep: #241812;
   --color-arepa: #f1be71;
   --color-crema: #f2e2cb;
-  --color-crema-soft: #faf3e8;
-  --color-ink: #24170f;
+  --color-crema-soft: #f8f2e8;
+  /* Fondo de toda la página: el crema de la marca, aclarado para lectura larga. */
+  --color-paper: #f3eadb;
+  /* Tinta cálida casi neutra: ni negro café ni negro verde, para que verde y café se repartan la página. */
+  --color-ink: #23201b;
+  --color-ink-soft: #5b554c;
 
   --font-display: var(--font-gloock), "Georgia", serif;
   --font-sans: var(--font-jost), system-ui, sans-serif;
@@ -18,10 +24,12 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
-  --text-display: clamp(2.75rem, 1.6rem + 5.2vw, 6.75rem);
-  --text-display--line-height: 0.98;
-  --text-title: clamp(2.1rem, 1.4rem + 3vw, 4.25rem);
-  --text-title--line-height: 1.02;
+  --text-display: clamp(2.9rem, 1.6rem + 4.9vw, 6rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.02em;
+  --text-title: clamp(2rem, 1.45rem + 2.1vw, 3.5rem);
+  --text-title--line-height: 1.06;
+  --text-title--letter-spacing: -0.015em;
 }
 
 @layer base {
@@ -37,11 +45,11 @@
   }
 
   body {
-    background: var(--color-crema-soft);
+    background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: 1.0625rem;
-    line-height: 1.55;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
   }
@@ -55,6 +63,11 @@
     letter-spacing: -0.01em;
   }
 
+  h1,
+  h2 {
+    color: var(--color-maiz-deep);
+  }
+
   p {
     text-wrap: pretty;
   }
@@ -62,14 +75,16 @@
   /* Anillo de foco según la superficie: café sobre fondos claros, arepa sobre oscuros (≥3:1). */
   :root {
     --focus-ring: var(--color-cafe);
+    caret-color: var(--color-maiz);
+    accent-color: var(--color-maiz);
   }
   .on-dark {
     --focus-ring: var(--color-arepa);
   }
   :focus-visible {
-    outline: 2.5px solid var(--focus-ring);
-    outline-offset: 3px;
-    border-radius: 4px;
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 4px;
+    border-radius: 2px;
   }
 
   ::selection {
@@ -80,11 +95,74 @@
 
 /* Botón: pulsación física, hover solo en punteros finos */
 @utility press {
-  transition-property: transform, background-color, color, box-shadow;
+  transition-property: transform, background-color, color, box-shadow, border-color;
   transition-duration: 160ms;
   transition-timing-function: var(--ease-out);
   &:active {
     transform: scale(0.97);
+  }
+}
+
+/* Enlace de texto con subrayado fino que se marca al pasar */
+@utility link-line {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.32em;
+  text-decoration-color: color-mix(in oklab, currentColor 32%, transparent);
+  transition-property: text-decoration-color, color;
+  transition-duration: 160ms;
+  transition-timing-function: ease;
+  @media (hover: hover) {
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+}
+
+/* Mapa propio: pin y controles en el lenguaje de la página */
+@layer components {
+  .brand-pin {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    pointer-events: none;
+  }
+  .brand-pin-dot {
+    inline-size: 18px;
+    block-size: 18px;
+    border-radius: 999px;
+    background: var(--color-maiz);
+    box-shadow: 0 0 0 4px var(--color-paper), 0 4px 12px -2px rgb(31 23 17 / 0.35);
+  }
+  .brand-pin-name {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    line-height: 1;
+    color: var(--color-ink);
+    background: var(--color-paper);
+    padding: 0.45rem 0.7rem 0.5rem;
+    border-radius: 999px;
+    box-shadow: 0 4px 14px -6px rgb(31 23 17 / 0.3);
+    white-space: nowrap;
+  }
+  .brand-map .maplibregl-ctrl-group {
+    background: var(--color-paper);
+    border-radius: 999px;
+    box-shadow: 0 0 0 1px rgb(31 23 17 / 0.12);
+    overflow: hidden;
+  }
+  .brand-map .maplibregl-ctrl-group button {
+    inline-size: 36px;
+    block-size: 36px;
+  }
+  .brand-map .maplibregl-ctrl-attrib {
+    background: rgb(243 234 219 / 0.85);
+    font-family: var(--font-sans);
+    font-size: 11px;
+  }
+  .brand-map .maplibregl-cooperative-gesture-screen {
+    background: rgb(31 23 17 / 0.55);
+    font-family: var(--font-sans);
   }
 }
 

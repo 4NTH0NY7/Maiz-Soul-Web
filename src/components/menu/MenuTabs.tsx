@@ -17,7 +17,7 @@ import { MenuGroupList } from "./MenuGroupList";
 import { MENU_LINK_PREFIX } from "./menu-links";
 
 const tabClass =
-  "flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full px-5 text-[1rem] font-medium";
+  "flex min-h-12 shrink-0 items-center whitespace-nowrap text-[0.9375rem] font-medium tracking-[0.02em]";
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
@@ -55,7 +55,7 @@ export function MenuTabs({ categories, labels, sectionId = "menu" }: MenuTabsPro
     const place = () => {
       const left = tab.offsetLeft - copy.offsetLeft;
       const right = copy.offsetWidth - left - tab.offsetWidth;
-      copy.style.clipPath = `inset(0 ${right}px 0 ${left}px round 999px)`;
+      copy.style.clipPath = `inset(0 ${right}px 0 ${left}px)`;
     };
 
     if (!placedOnce.current) {
@@ -135,10 +135,15 @@ export function MenuTabs({ categories, labels, sectionId = "menu" }: MenuTabsPro
 
   return (
     <div>
-      <div ref={stickyRef} className="sticky top-[4.5rem] z-20 -mx-5 bg-crema-soft px-5 py-3 sm:mx-0 sm:px-0">
+      <div ref={stickyRef} className="sticky top-[4.5rem] z-20 -mx-5 bg-paper px-5 sm:mx-0 sm:px-0">
         <div className="no-scrollbar overflow-x-auto max-sm:[mask-image:linear-gradient(to_right,black_88%,transparent)]">
-          <div ref={trackRef} className="relative w-max rounded-full bg-crema p-1">
-            <div role="tablist" aria-label={labels.tabs} className="flex gap-1" onKeyDown={onKeyDown}>
+          <div ref={trackRef} className="relative min-w-full w-max">
+            <div
+              role="tablist"
+              aria-label={labels.tabs}
+              className="flex gap-7 border-b border-ink/15 sm:gap-10"
+              onKeyDown={onKeyDown}
+            >
               {categories.map((c) => (
                 <button
                   key={c.id}
@@ -153,7 +158,7 @@ export function MenuTabs({ categories, labels, sectionId = "menu" }: MenuTabsPro
                   aria-controls={`${baseId}-panel`}
                   tabIndex={c.id === active ? 0 : -1}
                   onClick={() => select(c.id)}
-                  className={cn(tabClass, "text-ink/80 transition-colors duration-150 hover:text-ink")}
+                  className={cn(tabClass, "text-ink-soft transition-colors duration-150 hover:text-ink")}
                 >
                   {c.label}
                 </button>
@@ -164,11 +169,11 @@ export function MenuTabs({ categories, labels, sectionId = "menu" }: MenuTabsPro
             <div
               ref={copyRef}
               aria-hidden
-              style={{ clipPath: "inset(0 100% 0 0 round 999px)" }}
-              className="pointer-events-none absolute inset-1 flex gap-1 rounded-full bg-maiz text-crema transition-[clip-path] duration-[250ms] ease-in-out"
+              style={{ clipPath: "inset(0 100% 0 0)" }}
+              className="pointer-events-none absolute inset-0 flex gap-7 text-ink transition-[clip-path] duration-[250ms] ease-(--ease-in-out) sm:gap-10"
             >
               {categories.map((c) => (
-                <span key={c.id} className={tabClass}>
+                <span key={c.id} className={cn(tabClass, "shadow-[inset_0_-1.5px_0_var(--color-maiz)]")}>
                   {c.label}
                 </span>
               ))}
@@ -182,7 +187,7 @@ export function MenuTabs({ categories, labels, sectionId = "menu" }: MenuTabsPro
         role="tabpanel"
         id={`${baseId}-panel`}
         aria-labelledby={`${baseId}-tab-${current.id}`}
-        className="relative mt-8"
+        className="relative mt-12"
       >
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.div
@@ -191,11 +196,11 @@ export function MenuTabs({ categories, labels, sectionId = "menu" }: MenuTabsPro
             animate={{ opacity: 1, y: 0, transition: { duration: 0.24, ease: EASE_OUT } }}
             exit={{ opacity: 0, transition: { duration: 0.12, ease: EASE_OUT } }}
           >
-            {current.intro ? <p className="mb-8 max-w-[52ch] text-[1.125rem] text-ink/80">{current.intro}</p> : null}
+            {current.intro ? <p className="mb-10 max-w-[52ch] text-[1.0625rem] text-ink-soft">{current.intro}</p> : null}
             {solo ? (
               <MenuGroupList group={current.groups[0]} labels={labels} solo />
             ) : (
-              <div className="columns-1 gap-x-14 [column-fill:balance] lg:columns-2 [&>*]:mb-10">
+              <div className="columns-1 gap-x-20 [column-fill:balance] lg:columns-2 [&>*]:mb-14">
                 {current.groups.map((g) => (
                   <MenuGroupList key={g.id} group={g} labels={labels} />
                 ))}

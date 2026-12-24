@@ -11,14 +11,14 @@ import {
 } from "motion/react";
 import { useEffect, useRef } from "react";
 import { Container } from "@/components/layout/Container";
-import { CornCharacter, type CornMood } from "@/components/ui/CornCharacter";
+import { CornMark } from "@/components/ui/CornMark";
 import { CORN_VIEWBOX, cornKernels, cornStrokes } from "@/components/ui/corn-geometry";
 import { useMediaQuery } from "@/lib/media";
 
 /*
  * Momento central (scroll-craft): el maíz de la marca se dibuja en línea continua
  * con el scroll, los granos se llenan de amarillo arepa y se encienden, uno a uno,
- * los tres paneles de luz del salón.
+ * los tres maíces de los paneles de luz del salón.
  *
  * Escritorio: escenario fijo (sticky) de ~2.6 pantallas; el progreso es el del scroll.
  * Móvil: sin fijar (no cabría en 100svh); dibuja mientras la sección cruza la pantalla.
@@ -73,7 +73,7 @@ function DrawKernel({
   fill: Range;
 }) {
   const pathLength = useTransform(p, draw as unknown as number[], [0, 1], { clamp: true });
-  const fillOpacity = useTransform(p, fill as unknown as number[], [0, 1], { clamp: true });
+  const fillOpacity = useTransform(p, fill as unknown as number[], [0, 0.45], { clamp: true });
   const opacity = useTransform(pathLength, [0, 0.02], [0, 1]);
   return (
     <motion.ellipse data-draw data-reveal {...k} fill="var(--color-arepa)" style={{ pathLength, fillOpacity, opacity }} />
@@ -86,7 +86,7 @@ function CornDraw({ p, className }: { p: MotionValue<number>; className?: string
       viewBox={CORN_VIEWBOX}
       fill="none"
       stroke="currentColor"
-      strokeWidth={4}
+      strokeWidth={0.9}
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden
@@ -108,18 +108,14 @@ function CornDraw({ p, className }: { p: MotionValue<number>; className?: string
   );
 }
 
-function LitPanel({ p, range, mood }: { p: MotionValue<number>; range: Range; mood: CornMood }) {
+/** Uno de los tres paneles del salón, reducido a su maíz: de trazo apagado a encendido. */
+function LitCorn({ p, range }: { p: MotionValue<number>; range: Range }) {
   const lit = useTransform(p, range as unknown as number[], [0, 1], { clamp: true });
   return (
-    <div className="relative aspect-[3/4] overflow-hidden rounded-[8px] bg-[#2f3a1c] ring-[6px] ring-inset ring-[#46552a]">
-      <div className="absolute inset-0 flex items-center justify-center">
-        <CornCharacter mood={mood} className="h-[66%] w-auto text-crema/20" />
-      </div>
-      <motion.div
-        style={{ opacity: lit }}
-        className="absolute inset-0 flex items-center justify-center bg-[#fff6e1] ring-[6px] ring-inset ring-[#eadfc9]"
-      >
-        <CornCharacter mood={mood} className="h-[66%] w-auto text-maiz" />
+    <div className="relative h-20 w-12 sm:h-24 sm:w-14">
+      <CornMark className="absolute inset-0 size-full text-ink/15" strokeWidth={3} />
+      <motion.div data-reveal style={{ opacity: lit }} className="absolute inset-0">
+        <CornMark className="size-full text-maiz" strokeWidth={3} />
       </motion.div>
     </div>
   );
@@ -148,25 +144,24 @@ export function AlmaStage({ title, p1, p2, caption }: AlmaStageProps) {
   const t1 = useFade(p, R.p1);
   const t2 = useFade(p, R.p2);
   const cap = useFade(p, R.caption);
-  const moods: CornMood[] = ["sonrisa", "guino", "tranquilo"];
 
   return (
     <section
       ref={ref}
       id="alma"
       aria-labelledby="alma-titulo"
-      className="relative bg-crema-soft md:h-[260vh] motion-reduce:md:h-auto"
+      className="relative bg-paper md:h-[260vh] motion-reduce:md:h-auto"
     >
-      <div className="py-24 md:sticky md:top-0 md:flex md:h-svh md:items-center md:py-0 motion-reduce:md:static motion-reduce:md:h-auto motion-reduce:md:py-32">
+      <div className="py-28 md:sticky md:top-0 md:flex md:h-svh md:items-center md:py-0 motion-reduce:md:static motion-reduce:md:h-auto motion-reduce:md:py-32">
         <Container className="grid gap-x-16 gap-y-8 md:grid-cols-[1fr_0.85fr] md:items-center">
-          <h2 id="alma-titulo" className="text-title text-maiz md:col-start-1">
+          <h2 id="alma-titulo" className="max-w-[16ch] text-title md:col-start-1">
             {title}
           </h2>
 
           <motion.p
             data-reveal
             style={t1}
-            className="max-w-[44ch] text-[1.1875rem] leading-relaxed text-ink/90 md:col-start-1"
+            className="max-w-[44ch] text-[1.125rem] leading-relaxed text-ink-soft md:col-start-1"
           >
             {p1}
           </motion.p>
@@ -179,18 +174,18 @@ export function AlmaStage({ title, p1, p2, caption }: AlmaStageProps) {
           <motion.p
             data-reveal
             style={t2}
-            className="max-w-[44ch] font-display text-[1.625rem] leading-snug text-cafe md:col-start-1"
+            className="max-w-[30ch] font-display text-[1.5rem] leading-snug text-maiz md:col-start-1 md:text-[1.75rem]"
           >
             {p2}
           </motion.p>
 
-          <figure className="flex max-w-lg flex-col gap-3 md:col-start-1">
-            <div className="grid grid-cols-3 gap-3 rounded-[16px] bg-maiz-deep p-3">
-              {moods.map((m, i) => (
-                <LitPanel key={m} p={p} range={R.panels[i]} mood={m} />
+          <figure className="flex flex-col gap-4 border-t border-ink/15 pt-6 md:col-start-1">
+            <div className="flex gap-6">
+              {R.panels.map((r, i) => (
+                <LitCorn key={i} p={p} range={r} />
               ))}
             </div>
-            <motion.figcaption data-reveal style={cap} className="text-[0.9375rem] text-ink/75">
+            <motion.figcaption data-reveal style={cap} className="text-[0.9375rem] text-ink-soft">
               {caption}
             </motion.figcaption>
           </figure>

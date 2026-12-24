@@ -8,7 +8,7 @@ import { CornMark } from "./CornMark";
 export function Logo({ className, compact = false }: { className?: string; compact?: boolean }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <CornMark className={compact ? "h-9 w-auto" : "h-12 w-auto"} strokeWidth={7} />
+      <CornMark className={cn("text-maiz", compact ? "h-9 w-auto" : "h-12 w-auto")} strokeWidth={5} />
       <span className="flex flex-col leading-none">
         <span className={cn("font-display uppercase tracking-[-0.01em]", compact ? "text-[1.35rem]" : "text-[1.7rem]")}>
           Maíz Soul

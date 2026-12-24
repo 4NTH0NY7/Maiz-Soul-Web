@@ -486,6 +486,7 @@ export type DishArtKind = (typeof featured)[number]["art"];
 /* ---------- Promoción y bebidas de temporada ---------- */
 
 /** "BOGO 50% off Thursdays" del menú impreso. PENDIENTE: confirmar vigencia; con `active: false` se oculta. */
+/** La promoción de los jueves vive como nota del plato (Wings) en el menú. */
 export const wingsPromo = { active: true, itemId: "wings" };
 
 /** Temporada actual del menú de café. Actualizar al cambiar de temporada. */
