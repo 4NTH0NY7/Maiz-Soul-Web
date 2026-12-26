@@ -11,7 +11,7 @@ export function Visit({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const t = dict.visit;
   const link = "link-line inline-flex min-h-11 items-center";
   return (
-    <section id="visita" aria-labelledby="visita-titulo" className="border-t border-ink/10 bg-paper py-28 md:py-40">
+    <section id="visita" aria-labelledby="visita-titulo" className="border-t border-ink/10 bg-paper py-20 md:py-40">
       <Container className="grid gap-14 md:grid-cols-[1fr_1.2fr] md:gap-20">
         <Reveal className="flex flex-col gap-10">
           <h2 id="visita-titulo" className="text-title">
@@ -68,7 +68,7 @@ export function Visit({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           <BrandMap
             title={`${t.map}: ${brand.address.oneLine}`}
             openLabel={t.openMap}
-            className="aspect-[4/5] w-full sm:aspect-[4/3] md:aspect-auto md:h-full md:min-h-[34rem]"
+            className="aspect-[4/5] w-full rounded-[28px] sm:aspect-[4/3] md:aspect-auto md:h-full md:min-h-[34rem]"
           />
         </Reveal>
       </Container>

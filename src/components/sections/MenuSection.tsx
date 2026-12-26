@@ -8,7 +8,7 @@ import { MenuTabs } from "@/components/menu/MenuTabs";
 export function MenuSection({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const t = dict.menu;
   return (
-    <section id="menu" aria-labelledby="menu-titulo" className="border-t border-ink/10 bg-paper py-28 md:py-40">
+    <section id="menu" aria-labelledby="menu-titulo" className="border-t border-ink/10 bg-paper py-20 md:py-40">
       <Container>
         <Reveal className="mb-12 flex flex-col gap-5 md:mb-16 md:flex-row md:items-end md:justify-between">
           <h2 id="menu-titulo" className="text-title">

@@ -473,15 +473,41 @@ export function getItem(lang: Locale, id: string): MenuItem | undefined {
   return undefined;
 }
 
-/** Platos para "Para conocer la casa", con su ilustración. */
-export const featured = [
-  { id: "corn-ribs", art: "corn-ribs" },
-  { id: "tequenos", art: "tequenos" },
-  { id: "desayuno-criollo", art: "arepa-plate" },
-  { id: "soul-desgranado", art: "desgranado" },
-] as const;
+/**
+ * Fotos reales de platos, recortadas del menú impreso (caso de éxito OnBoard).
+ * Originales de ~260 px, ampliados x2 con enfoque: sustituir por fotografía de producto cuando exista.
+ */
+export const dishPhotos = {
+  "corn-ribs": { src: "/images/platos/corn-ribs.webp", width: 536, height: 376 },
+  tequenos: { src: "/images/platos/tequenos.webp", width: 538, height: 278 },
+  empanadas: { src: "/images/platos/empanadas.webp", width: 344, height: 228 },
+  pastelitos: { src: "/images/platos/pastelitos.webp", width: 380, height: 204 },
+  "bec-croissant": { src: "/images/platos/bec-croissant.webp", width: 350, height: 162 },
+  "pk-pistacho": { src: "/images/platos/pancakes-pistacho.webp", width: 478, height: 280 },
+} as const;
 
-export type DishArtKind = (typeof featured)[number]["art"];
+export type DishPhotoId = keyof typeof dishPhotos;
+
+/** Platos para "Para conocer la casa": todos con foto real. `label` sustituye al nombre corto del menú. */
+export const featured: { id: DishPhotoId; label?: L }[] = [
+  { id: "corn-ribs" },
+  { id: "tequenos" },
+  { id: "bec-croissant" },
+  { id: "pk-pistacho", label: { es: "Pancakes de pistacho", en: "Pistachio pancakes" } },
+];
+
+/** Ilustraciones de línea disponibles (respaldo cuando un plato no tiene foto). */
+export type DishArtKind = "corn-ribs" | "tequenos" | "arepa-plate" | "desgranado";
+
+/** Conteos reales de la carta, para las cifras de la portada. */
+export function menuStats(lang: Locale) {
+  const menu = getMenu(lang);
+  const dishes = menu
+    .flatMap((c) => c.groups)
+    .filter((g) => g.id !== "sides" && g.id !== "extras")
+    .reduce((n, g) => n + g.items.length, 0);
+  return { dishes, categories: menu.length, drinks: getDrinks(lang).length };
+}
 
 /* ---------- Promoción y bebidas de temporada ---------- */
 

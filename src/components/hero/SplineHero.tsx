@@ -4,7 +4,6 @@ import dynamic from "next/dynamic";
 import { Component, useEffect, useState, type ReactNode } from "react";
 import { useCanUse3D } from "@/lib/media";
 import { cn } from "@/lib/cn";
-import { HeroCorn } from "./HeroCorn";
 
 /* El runtime de Spline lee `window` al importarse: se carga solo en el navegador y en su propio bundle. */
 const Spline = dynamic(() => import("@splinetool/react-spline"), { ssr: false });
@@ -27,6 +26,8 @@ type SplineHeroProps = {
   /** Si la escena no termina de cargar en este tiempo, se queda la ilustración. */
   timeoutMs?: number;
   className?: string;
+  /** Composición que se ve sin escena 3D, mientras carga o si falla. */
+  children: ReactNode;
 };
 
 /**
@@ -35,7 +36,7 @@ type SplineHeroProps = {
  * - Con escena: la ilustración se ve mientras carga y la escena entra con un fundido.
  * - Si falla o tarda demasiado: se desmonta y queda la ilustración.
  */
-export function SplineHero({ sceneUrl, timeoutMs = 8000, className }: SplineHeroProps) {
+export function SplineHero({ sceneUrl, timeoutMs = 8000, className, children }: SplineHeroProps) {
   const capable = useCanUse3D();
   const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
   const wants3D = Boolean(sceneUrl) && capable && status !== "failed";
@@ -56,7 +57,7 @@ export function SplineHero({ sceneUrl, timeoutMs = 8000, className }: SplineHero
           ready ? "pointer-events-none opacity-0" : "opacity-100",
         )}
       >
-        <HeroCorn />
+        {children}
       </div>
 
       {wants3D ? (

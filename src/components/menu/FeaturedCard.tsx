@@ -1,47 +1,55 @@
 import Image from "next/image";
-import type { DishArtKind, MenuItem } from "@/data/menu";
-import { DishArt } from "@/components/ui/DishArt";
+import type { MenuItem } from "@/data/menu";
+import { ArrowIcon } from "@/components/ui/Button";
 import { Price, type PriceLabels } from "@/components/ui/Price";
 import { cn } from "@/lib/cn";
 import { MENU_LINK_PREFIX } from "./menu-links";
 
 type FeaturedCardProps = {
   item: MenuItem;
-  art: DishArtKind;
+  name: string;
+  photo: { src: string; width: number; height: number };
   labels: PriceLabels & { cta: string };
   className?: string;
 };
 
 /**
- * Plato destacado como renglón de carta: dibujo, nombre, descripción y precio.
- * Todo el renglón enlaza a su categoría del menú.
- * Muestra la foto del plato si existe (`item.image`) y, si no, su ilustración de línea.
+ * Tarjeta de plato: la foto real sale por encima de la tarjeta; nombre, descripción y precio debajo.
+ * Toda la tarjeta enlaza a su categoría del menú.
  */
-export function FeaturedCard({ item, art, labels, className }: FeaturedCardProps) {
+export function FeaturedCard({ item, name, photo, labels, className }: FeaturedCardProps) {
   const text = item.short ?? item.description;
   return (
     <a
       href={`${MENU_LINK_PREFIX}${item.categoryId}`}
       className={cn(
-        "group grid grid-cols-[4.5rem_1fr_auto] items-start gap-x-5 gap-y-2 border-t border-ink/12 py-7 sm:grid-cols-[7rem_1fr_auto] sm:gap-x-10 md:py-9",
+        "group relative flex h-full flex-col rounded-[28px] bg-crema-soft px-6 pb-6 pt-[8.5rem] sm:pt-[9.5rem] shadow-[0_1px_0_rgb(35_32_27/0.06)] transition-shadow duration-300 [@media(hover:hover)]:hover:shadow-[0_24px_48px_-28px_rgb(43_28_18/0.35)] sm:px-7",
         className,
       )}
     >
-      {item.image ? (
-        <Image src={item.image} alt="" width={224} height={168} className="aspect-[4/3] w-full object-cover" />
-      ) : (
-        <DishArt
-          kind={art}
-          className="h-auto w-full text-cafe transition-transform duration-300 ease-(--ease-out) [@media(hover:hover)]:group-hover:-translate-y-1"
+      <div className="absolute inset-x-5 -top-10 flex h-40 sm:h-44 items-center justify-center">
+        <Image
+          src={photo.src}
+          alt=""
+          width={photo.width}
+          height={photo.height}
+          sizes="16rem"
+          className="size-full object-contain drop-shadow-[0_20px_18px_rgb(43_28_18/0.25)] transition-transform duration-500 ease-(--ease-out) [@media(hover:hover)]:group-hover:-translate-y-1.5 [@media(hover:hover)]:group-hover:rotate-[-4deg]"
         />
-      )}
-      <div className="flex flex-col gap-2">
-        <h3 className="text-[1.625rem] leading-[1.1] transition-colors duration-150 group-hover:text-maiz sm:text-[2.125rem]">
-          {item.name}
-        </h3>
-        {text ? <p className="max-w-[48ch] text-[1rem] leading-relaxed text-ink-soft">{text}</p> : null}
       </div>
-      <Price item={item} labels={labels} bare className="pt-1.5 text-cafe text-right text-[1.125rem] sm:text-[1.25rem]" />
+
+      <h3 className="text-[1.5rem] leading-[1.1] text-ink">{name}</h3>
+      {text ? <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-soft">{text}</p> : null}
+
+      <div className="mt-auto flex items-center justify-between gap-3 pt-6">
+        <Price item={item} labels={labels} className="font-display text-[1.625rem] leading-none text-cafe" />
+        <span
+          aria-hidden
+          className="flex size-11 items-center justify-center rounded-full bg-maiz-deep text-paper transition-colors duration-200 group-hover:bg-cafe"
+        >
+          <ArrowIcon className="size-4" />
+        </span>
+      </div>
       <span className="sr-only">{labels.cta}</span>
     </a>
   );

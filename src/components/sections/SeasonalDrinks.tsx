@@ -13,8 +13,8 @@ export function SeasonalDrinks({ lang, dict }: { lang: Locale; dict: Dictionary 
   const t = dict.cafe;
 
   return (
-    <section id="cafe" aria-labelledby="cafe-titulo" className="border-t border-ink/10 bg-paper py-28 md:py-44">
-      <Container className="grid gap-14 md:grid-cols-[1fr_1fr] md:items-center md:gap-24">
+    <section id="cafe" aria-labelledby="cafe-titulo" className="border-t border-ink/10 bg-paper py-20 md:py-44">
+      <Container className="grid gap-10 md:grid-cols-[1fr_1fr] md:items-center md:gap-24">
         {lead?.image ? (
           <Reveal>
             <figure className="mx-auto flex w-full max-w-[30rem] flex-col gap-6">

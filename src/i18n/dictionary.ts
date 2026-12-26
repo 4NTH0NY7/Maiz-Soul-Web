@@ -22,6 +22,8 @@ const es = {
     menu: "Ver el menú",
     directions: "Cómo llegar",
     callTo: "Llamar al",
+    stats: { dishes: "Platos en la carta", categories: "Secciones del menú", drinks: "Bebidas especiales" },
+    platesAlt: "Corn Ribs y empanadas servidas en Maíz Soul",
   },
   alma: {
     title: "La cocina venezolana de casa",
@@ -98,6 +100,8 @@ const en: Dictionary = {
     menu: "See the menu",
     directions: "Get directions",
     callTo: "Call",
+    stats: { dishes: "Dishes on the menu", categories: "Menu sections", drinks: "Specialty drinks" },
+    platesAlt: "Corn Ribs and empanadas served at Maíz Soul",
   },
   alma: {
     title: "Venezuelan home cooking",

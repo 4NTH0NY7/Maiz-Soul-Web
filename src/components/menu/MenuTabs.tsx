@@ -135,7 +135,7 @@ export function MenuTabs({ categories, labels, sectionId = "menu" }: MenuTabsPro
 
   return (
     <div>
-      <div ref={stickyRef} className="sticky top-[4.5rem] z-20 -mx-5 bg-paper px-5 sm:mx-0 sm:px-0">
+      <div ref={stickyRef} className="sticky top-[4.5rem] z-20 -mx-5 bg-paper px-5 after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-6 after:bg-linear-to-b after:from-paper after:to-transparent sm:mx-0 sm:px-0">
         <div className="no-scrollbar overflow-x-auto max-sm:[mask-image:linear-gradient(to_right,black_88%,transparent)]">
           <div ref={trackRef} className="relative min-w-full w-max">
             <div

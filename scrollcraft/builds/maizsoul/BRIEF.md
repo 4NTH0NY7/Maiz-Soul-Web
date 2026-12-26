@@ -87,3 +87,16 @@ User: "Podemos hacerlo mas elegante y minimalista? Puesto que el negocio en si e
 - The whole page now sits on one cream ground (#f3eadb), with sections separated by space and hairlines. The grain, the dish ribbon, the green and dark bands and the shadows were removed.
 - The hero keeps its tone-on-tone arch.
 - Map: MapLibre with OpenStreetMap data (OpenFreeMap). The positron style is recolored to the brand palette, the pin is green with a label in Gloock, and cooperative gestures are on. If the map cannot load, a card with the address and the directions link stays in its place.
+
+## Revisión 4 (2026-12-25): rediseño a partir de la referencia "C minor"
+
+User's words: "Creemos todo el diseño de la web de nuevo... elegante, bien organizado y minimalista, caro y llamativo? no debe ser tal cual a la referencia pero asi es el proposito visual".
+
+What was taken from the reference: product shown as cut-outs with shadow, a large serif headline, a pill CTA with an arrow circle, a round price badge, floating kernels (one blurred), a stats row and a soft wave.
+
+Changes:
+- Hero: real dishes cut out of the PDF menu (Corn Ribs and empanadas). Arepa badge with the real price. Stats come from the data (dishes, menu sections, specialty drinks). Nothing is invented.
+- Featured: crema-soft cards with rounded corners. The photo breaks out of the top of the card; price in café; arrow in green.
+- Header: centred nav, phone number in a café pill.
+- Map with rounded corners to match the cards.
+- Balance kept: green for headings and accents, café for actions and prices, cream as the background.

@@ -1,78 +1,77 @@
 import { brand } from "@/data/brand";
-import { social } from "@/data/social";
+import { getItem, menuStats } from "@/data/menu";
+import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionary";
 import { Container } from "@/components/layout/Container";
 import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
+import { formatPrice } from "@/lib/format";
+import { HeroPlates } from "./HeroPlates";
 import { SplineHero } from "./SplineHero";
 
 /**
- * Portada sobre crema: titular a la izquierda y, a la derecha,
- * el arco de luz con el maíz (o la escena 3D si algún día hay una).
+ * Portada: platos reales a la izquierda (o la escena 3D si algún día hay una),
+ * titular y acción a la derecha, y debajo cifras reales de la carta.
  */
-export function Hero({ dict }: { dict: Dictionary }) {
+export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const t = dict.hero;
-  const v = dict.visit;
+  const stats = menuStats(lang);
+  const corn = getItem(lang, "corn-ribs");
+  const badge = { name: corn?.name ?? "Corn Ribs", price: corn?.price ? formatPrice(corn.price) : "" };
 
   return (
-    <section id="inicio" className="relative flex min-h-svh flex-col overflow-hidden bg-paper pt-28 md:pt-32">
-      <Container className="grid flex-1 items-center gap-12 pb-16 md:grid-cols-[1.3fr_1fr] md:gap-20 md:pb-20">
-        <div className="flex flex-col gap-8 md:gap-10">
+    <section id="inicio" className="relative isolate overflow-hidden bg-paper pb-14 pt-24 md:pb-24 md:pt-32">
+      {/* Ola suave detrás de la mitad inferior, como un mantel */}
+      <svg
+        aria-hidden
+        viewBox="0 0 1440 320"
+        preserveAspectRatio="none"
+        className="absolute inset-x-0 bottom-0 -z-10 hidden h-[42%] w-full md:block text-crema-soft [mask-image:linear-gradient(to_bottom,black_55%,transparent)]"
+      >
+        <path fill="currentColor" d="M0 120C240 40 420 40 660 110s420 100 780-30V320H0Z" />
+      </svg>
+
+      <Container className="grid items-center gap-8 md:grid-cols-[1.05fr_1fr] md:gap-14 lg:gap-20">
+        <SplineHero sceneUrl={brand.spline.sceneUrl} timeoutMs={brand.spline.timeoutMs} className="mx-auto w-full max-w-[21rem] sm:max-w-[26rem] md:max-w-none">
+          <HeroPlates alt={t.platesAlt} badge={badge} />
+        </SplineHero>
+
+        <div className="flex flex-col gap-6 md:gap-9">
           <Reveal>
             <h1 className="max-w-[12ch] text-display">{t.title}</h1>
           </Reveal>
           <Reveal delay={0.08}>
-            <p className="max-w-[38ch] text-[1.125rem] leading-relaxed text-ink-soft md:text-[1.25rem]">{t.lead}</p>
+            <p className="max-w-[40ch] text-[1.0625rem] leading-relaxed text-ink-soft md:text-[1.1875rem]">{t.lead}</p>
           </Reveal>
           <Reveal delay={0.16} className="flex flex-wrap items-center gap-x-7 gap-y-4">
-            <ButtonLink href="#menu">
+            <ButtonLink href="#menu" arrow>
               {t.menu}
             </ButtonLink>
             <a
               href={brand.maps.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="link-line inline-flex min-h-11 items-center text-[0.9375rem] font-medium tracking-[0.02em]"
+              className="link-line inline-flex min-h-11 items-center text-[0.9375rem] font-medium tracking-[0.02em] text-cafe"
             >
               {t.directions}
             </a>
           </Reveal>
+
+          <Reveal delay={0.24}>
+            <dl className="mt-2 grid max-w-md grid-cols-3 gap-4 border-t sm:gap-6 border-ink/12 pt-7">
+              {[
+                [stats.dishes, t.stats.dishes],
+                [stats.categories, t.stats.categories],
+                [stats.drinks, t.stats.drinks],
+              ].map(([n, label]) => (
+                <div key={label} className="flex flex-col-reverse justify-end gap-1.5">
+                  <dt className="text-[0.8125rem] leading-snug text-ink-soft sm:text-[0.875rem]">{label}</dt>
+                  <dd className="font-display text-[2rem] leading-none text-maiz-deep sm:text-[2.25rem] md:text-[2.75rem]">{n}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
         </div>
-
-        <SplineHero
-          sceneUrl={brand.spline.sceneUrl}
-          timeoutMs={brand.spline.timeoutMs}
-          className="mx-auto w-full max-w-[15rem] max-md:-order-1 md:max-w-[26rem]"
-        />
-      </Container>
-
-      <Container>
-        <dl className="grid grid-cols-1 gap-y-3 border-t border-ink/12 py-6 text-[0.9375rem] sm:grid-cols-3 sm:gap-x-8">
-          <div className="flex flex-col">
-            <dt className="text-ink-soft">{v.addressLabel}</dt>
-            <dd>
-              <a href={brand.maps.url} target="_blank" rel="noopener noreferrer" className="link-line">
-                {brand.address.oneLine}
-              </a>
-            </dd>
-          </div>
-          <div className="flex flex-col">
-            <dt className="text-ink-soft">{v.phone}</dt>
-            <dd>
-              <a href={brand.contact.phoneHref} className="link-line">
-                {brand.contact.phone}
-              </a>
-            </dd>
-          </div>
-          <div className="flex flex-col">
-            <dt className="text-ink-soft">{v.instagram}</dt>
-            <dd>
-              <a href={social.instagram.url} target="_blank" rel="noopener noreferrer" className="link-line">
-                {social.instagram.handle}
-              </a>
-            </dd>
-          </div>
-        </dl>
       </Container>
     </section>
   );

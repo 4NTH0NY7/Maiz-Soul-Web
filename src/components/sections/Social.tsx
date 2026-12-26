@@ -6,7 +6,7 @@ import { Reveal } from "@/components/motion/Reveal";
 /** Instagram en una línea: el handle como titular y una frase. */
 export function Social({ dict }: { dict: Dictionary }) {
   return (
-    <section aria-labelledby="redes-titulo" className="bg-paper py-24 md:py-32">
+    <section aria-labelledby="redes-titulo" className="bg-paper py-16 md:py-32">
       <Container>
         <Reveal className="flex flex-col gap-4 border-y border-ink/12 py-10 md:flex-row md:items-baseline md:justify-between md:gap-12">
           <h2 id="redes-titulo" className="text-title">

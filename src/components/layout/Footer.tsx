@@ -8,7 +8,7 @@ import { CornMark } from "@/components/ui/CornMark";
 export function Footer({ dict }: { dict: Dictionary }) {
   const link = "link-line inline-flex min-h-11 items-center";
   return (
-    <footer className="overflow-hidden border-t border-ink/10 bg-paper pb-28 pt-24 text-ink md:pb-12 md:pt-32">
+    <footer className="overflow-hidden border-t border-ink/10 bg-paper pb-28 pt-20 text-ink md:pb-12 md:pt-32">
       <Container className="flex flex-col gap-12 md:flex-row md:items-end md:justify-between">
         <div className="flex flex-col gap-6">
           <CornMark className="h-14 w-auto self-start text-maiz" strokeWidth={4} />

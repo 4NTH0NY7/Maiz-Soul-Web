@@ -152,7 +152,7 @@ export function AlmaStage({ title, p1, p2, caption }: AlmaStageProps) {
       aria-labelledby="alma-titulo"
       className="relative bg-paper md:h-[260vh] motion-reduce:md:h-auto"
     >
-      <div className="py-28 md:sticky md:top-0 md:flex md:h-svh md:items-center md:py-0 motion-reduce:md:static motion-reduce:md:h-auto motion-reduce:md:py-32">
+      <div className="py-20 md:sticky md:top-0 md:flex md:h-svh md:items-center md:py-0 motion-reduce:md:static motion-reduce:md:h-auto motion-reduce:md:py-32">
         <Container className="grid gap-x-16 gap-y-8 md:grid-cols-[1fr_0.85fr] md:items-center">
           <h2 id="alma-titulo" className="max-w-[16ch] text-title md:col-start-1">
             {title}
@@ -168,7 +168,7 @@ export function AlmaStage({ title, p1, p2, caption }: AlmaStageProps) {
 
           <CornDraw
             p={p}
-            className="h-64 w-auto justify-self-center text-maiz sm:h-80 md:col-start-2 md:row-span-4 md:row-start-1 md:h-[min(72svh,40rem)]"
+            className="h-56 w-auto justify-self-center text-maiz sm:h-80 md:col-start-2 md:row-span-4 md:row-start-1 md:h-[min(72svh,40rem)]"
           />
 
           <motion.p

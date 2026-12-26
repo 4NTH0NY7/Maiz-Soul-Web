@@ -21,7 +21,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     <>
       <Header lang={lang} dict={dict} />
       <main>
-        <Hero dict={dict} />
+        <Hero lang={lang} dict={dict} />
         <Alma dict={dict} />
         <Featured lang={lang} dict={dict} />
         <MenuSection lang={lang} dict={dict} />
