@@ -3,14 +3,16 @@
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { useState } from "react";
 import { brand } from "@/data/brand";
+import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionary";
+import { menuHref } from "@/components/menu/menu-links";
 import { cn } from "@/lib/cn";
 
 /**
  * Barra fija inferior en móvil: Menú · Cómo llegar · Llamar.
  * Aparece cuando el hero (con sus propios botones) ya salió de pantalla.
  */
-export function MobileActionBar({ dict }: { dict: Dictionary }) {
+export function MobileActionBar({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const { scrollY } = useScroll();
   const [shown, setShown] = useState(false);
   useMotionValueEvent(scrollY, "change", (y) => setShown(y > window.innerHeight * 0.9));
@@ -29,7 +31,7 @@ export function MobileActionBar({ dict }: { dict: Dictionary }) {
         "motion-reduce:translate-y-0 motion-reduce:transition-opacity",
       )}
     >
-      <a href="#menu" className={item}>
+      <a href={menuHref(lang)} className={item}>
         {t.menu}
       </a>
       <a href={brand.maps.url} target="_blank" rel="noopener noreferrer" className={item}>

@@ -2,6 +2,7 @@ import { social } from "@/data/social";
 import type { Dictionary } from "@/i18n/dictionary";
 import { Container } from "@/components/layout/Container";
 import { Reveal } from "@/components/motion/Reveal";
+import { Unveil } from "@/components/motion/Scroll";
 
 function InstagramIcon({ className }: { className?: string }) {
   return (
@@ -13,7 +14,7 @@ function InstagramIcon({ className }: { className?: string }) {
   );
 }
 
-/** Instagram: la invitación a seguir, el handle como titular, qué se publica y el botón. */
+/** Instagram: la invitación a seguir, el handle como titular y el botón. */
 export function Social({ dict }: { dict: Dictionary }) {
   const t = dict.social;
   return (
@@ -24,17 +25,18 @@ export function Social({ dict }: { dict: Dictionary }) {
             <h2 id="redes-titulo" className="font-display text-[1.375rem] leading-tight text-cafe md:text-[1.625rem]">
               {t.title}
             </h2>
-            <a
-              href={social.instagram.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-line self-start font-display text-title tracking-[-0.01em] text-maiz-deep"
-            >
-              {social.instagram.handle}
-            </a>
+            <Unveil className="self-start">
+              <a
+                href={social.instagram.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-line font-display text-title tracking-[-0.01em] text-maiz-deep"
+              >
+                {social.instagram.handle}
+              </a>
+            </Unveil>
           </div>
-          <div className="flex flex-col gap-5 md:items-end">
-            <p className="max-w-[40ch] text-[1.0625rem] text-ink-soft md:text-right">{t.lead}</p>
+          <div className="flex flex-col md:items-end">
             <a
               href={social.instagram.url}
               target="_blank"

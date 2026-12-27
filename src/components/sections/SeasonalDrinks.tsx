@@ -3,9 +3,11 @@ import { getSignatureCoffee, season } from "@/data/menu";
 import type { Locale } from "@/i18n/config";
 import { fill, type Dictionary } from "@/i18n/dictionary";
 import { Container } from "@/components/layout/Container";
-import { MENU_LINK_PREFIX } from "@/components/menu/menu-links";
+import { menuHref } from "@/components/menu/menu-links";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
+import { Slide, Unveil } from "@/components/motion/Scroll";
 import { TiltCard } from "@/components/motion/TiltCard";
+import { ScrollZoom } from "@/components/motion/ScrollZoom";
 import { formatPrice } from "@/lib/format";
 
 /**
@@ -30,14 +32,16 @@ export function SeasonalDrinks({ lang, dict }: { lang: Locale; dict: Dictionary 
                 {/* Marco en arco, en línea fina, separado de la foto */}
                 <div aria-hidden className="absolute inset-0 rounded-t-full border border-ink/12" />
                 <TiltCard className="overflow-hidden rounded-t-full" options={TILT}>
-                  <Image
-                    src={lead.image.src}
-                    alt={lead.image.alt[lang]}
-                    width={920}
-                    height={900}
-                    sizes="(min-width: 768px) 30rem, 92vw"
-                    className="aspect-[4/5] h-auto w-full object-cover"
-                  />
+                  <ScrollZoom>
+                    <Image
+                      src={lead.image.src}
+                      alt={lead.image.alt[lang]}
+                      width={920}
+                      height={900}
+                      sizes="(min-width: 768px) 30rem, 92vw"
+                      className="aspect-[4/5] h-auto w-full object-cover"
+                    />
+                  </ScrollZoom>
                 </TiltCard>
               </div>
               <figcaption className="text-center text-[0.9375rem] text-ink-soft">
@@ -48,31 +52,34 @@ export function SeasonalDrinks({ lang, dict }: { lang: Locale; dict: Dictionary 
         ) : null}
 
         <div className="flex flex-col gap-8">
-          <Reveal className="flex flex-col gap-5">
-            <h2 id="cafe-titulo" className="text-title">
-              {t.title}
-            </h2>
-            <p className="max-w-[42ch] text-[1.125rem] leading-relaxed text-ink-soft">
-              {fill(t.body, { season: seasonLabel })}
-            </p>
-          </Reveal>
+          <div className="flex flex-col gap-5">
+            <Unveil>
+              <h2 id="cafe-titulo" className="text-title">
+                {t.title}
+              </h2>
+            </Unveil>
+            <Slide from="up" distance={40}>
+              <p className="max-w-[42ch] text-[1.125rem] leading-relaxed text-ink-soft">
+                {fill(t.body, { season: seasonLabel })}
+              </p>
+            </Slide>
+          </div>
 
           <div className="border-y border-ink/12 py-6">
             {single ? (
               <p className="mb-4 font-display text-[1.375rem] leading-none text-cafe">{fill(t.price, { price: single })}</p>
             ) : null}
-            <RevealGroup as="ul" className="grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
+            <RevealGroup as="ul" className="grid grid-cols-2 gap-x-5 gap-y-3 sm:gap-x-8">
               {coffees.map((c) => (
-                <RevealItem as="li" key={c.id} className="flex flex-col">
-                  <span className="font-display text-[1.25rem] leading-snug">{c.name}</span>
-                  {c.description ? <span className="text-[0.9375rem] text-ink-soft">{c.description}</span> : null}
+                <RevealItem as="li" key={c.id}>
+                  <span className="block font-display text-[1.0625rem] leading-snug sm:text-[1.25rem]">{c.name}</span>
                 </RevealItem>
               ))}
             </RevealGroup>
           </div>
 
           <a
-            href={`${MENU_LINK_PREFIX}cafe`}
+            href={menuHref(lang, "cafe")}
             className="inline-flex h-11 shrink-0 items-center self-start rounded-full bg-maiz px-6 text-[0.9375rem] font-medium whitespace-nowrap text-crema transition-colors duration-200 [@media(hover:hover)]:hover:bg-cafe focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maiz"
           >
             {t.more}

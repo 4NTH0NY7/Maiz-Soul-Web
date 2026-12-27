@@ -7,6 +7,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { formatPrice } from "@/lib/format";
 import { HeroPlates } from "./HeroPlates";
+import { menuHref } from "@/components/menu/menu-links";
 import { SplineHero } from "./SplineHero";
 
 /**
@@ -44,7 +45,7 @@ export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             <p className="max-w-[40ch] text-[1.0625rem] leading-relaxed text-ink-soft md:text-[1.1875rem]">{t.lead}</p>
           </Reveal>
           <Reveal delay={0.16} className="flex flex-wrap items-center gap-x-7 gap-y-4">
-            <ButtonLink href="#menu" arrow>
+            <ButtonLink href={menuHref(lang)} arrow>
               {t.menu}
             </ButtonLink>
             <a

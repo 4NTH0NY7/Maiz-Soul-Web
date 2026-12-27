@@ -1,5 +1,4 @@
 import { brand } from "@/data/brand";
-import { social } from "@/data/social";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionary";
 import { Container } from "@/components/layout/Container";
@@ -46,12 +45,6 @@ export function Visit({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             <dd>
               <a href={brand.contact.emailHref} className={`${link} break-all`}>
                 {brand.contact.email}
-              </a>
-            </dd>
-            <dt className="self-stretch py-3 text-[0.9375rem] text-ink-soft">{t.instagram}</dt>
-            <dd>
-              <a href={social.instagram.url} target="_blank" rel="noopener noreferrer" className={link}>
-                {social.instagram.handle}
               </a>
             </dd>
           </dl>

@@ -36,7 +36,6 @@ const es = {
   },
   featured: {
     title: "Para conocer la casa",
-    lead: "Cuatro platos para la primera visita, de la arepa al pabellón.",
     cta: "Ver en el menú",
   },
   menu: {
@@ -47,6 +46,12 @@ const es = {
     tabs: "Categorías del menú",
     ask: "Pregunta en caja",
     pending: "Precio por confirmar con el restaurante",
+    teaser: "{n} secciones, del desayuno al café de la tarde.",
+    full: "Ver el menú completo",
+    count: "{n} opciones",
+    metaTitle: "Menú · Maíz Soul by Tía Yaya",
+    metaDescription: "El menú completo de Maíz Soul by Tía Yaya en Smyrna, TN: desayunos, arepas, empanadas, cachapas, platos fuertes y café de autor, con precios.",
+    back: "Volver al inicio",
   },
   wings: {
     title: "Jueves de alitas: la segunda orden a mitad de precio",
@@ -54,7 +59,7 @@ const es = {
   },
   cafe: {
     title: "Café de autor",
-    body: "Once cafés de la casa, del Pistachio Signature al Chocolate Dubai. Además, cada temporada trae su bebida: ahora, {season}.",
+    body: "Once cafés de la casa y, cada temporada, una bebida nueva.",
     price: "Todos a {price}",
     more: "Ver todo el menú de café",
     caption: "{name}, del menú de {season}.",
@@ -62,7 +67,6 @@ const es = {
   about: {
     label: "Sobre nosotros",
     title: "Una casa venezolana en Smyrna",
-    body: "Maíz Soul by Tía Yaya es un restaurante venezolano en 15\u00a0N\u00a0Lowry\u00a0St, Smyrna, Tennessee. Servimos del desayuno al café de la tarde, con la cocina que se hace en casa.",
     nameTitle: "Lo que dice el nombre",
     name: [
       { word: "Maíz", line: "Por el ingrediente que sostiene la cocina venezolana." },
@@ -72,7 +76,6 @@ const es = {
   },
   social: {
     title: "Síguenos en Instagram",
-    lead: "Platos recién servidos, campañas de temporada y el equipo en la cocina.",
     cta: "Seguir en Instagram",
   },
   visit: {
@@ -82,7 +85,6 @@ const es = {
     hoursValue: "Por confirmar",
     phone: "Teléfono",
     email: "Correo",
-    instagram: "Instagram",
     directions: "Cómo llegar",
     call: "Llamar",
     map: "Mapa",
@@ -132,7 +134,6 @@ const en: Dictionary = {
   },
   featured: {
     title: "Where to start",
-    lead: "Four dishes for a first visit, from arepas to pabellón.",
     cta: "See it on the menu",
   },
   menu: {
@@ -143,6 +144,12 @@ const en: Dictionary = {
     tabs: "Menu categories",
     ask: "Ask at the counter",
     pending: "Price to be confirmed with the restaurant",
+    teaser: "{n} sections, from breakfast to afternoon coffee.",
+    full: "See the full menu",
+    count: "{n} options",
+    metaTitle: "Menu · Maíz Soul by Tía Yaya",
+    metaDescription: "The full menu at Maíz Soul by Tía Yaya in Smyrna, TN: breakfast, arepas, empanadas, cachapas, mains and signature coffee, with prices.",
+    back: "Back to home",
   },
   wings: {
     title: "Wing Thursdays: second order half off",
@@ -150,7 +157,7 @@ const en: Dictionary = {
   },
   cafe: {
     title: "Signature coffee",
-    body: "Eleven house coffees, from the Pistachio Signature to Chocolate Dubai. And every season brings its own drink: right now, {season}.",
+    body: "Eleven house coffees, plus a new drink every season.",
     price: "All {price}",
     more: "See the full coffee menu",
     caption: "{name}, from the menu for {season}.",
@@ -158,7 +165,6 @@ const en: Dictionary = {
   about: {
     label: "About us",
     title: "A Venezuelan home in Smyrna",
-    body: "Maíz Soul by Tía Yaya is a Venezuelan restaurant at 15\u00a0N\u00a0Lowry\u00a0St, Smyrna, Tennessee. We serve from breakfast to afternoon coffee, with the food that gets made at home.",
     nameTitle: "What the name says",
     name: [
       { word: "Maíz", line: "Corn: the ingredient that holds Venezuelan cooking together." },
@@ -168,7 +174,6 @@ const en: Dictionary = {
   },
   social: {
     title: "Follow us on Instagram",
-    lead: "Fresh plates, seasonal specials and the team in the kitchen.",
     cta: "Follow on Instagram",
   },
   visit: {
@@ -178,7 +183,6 @@ const en: Dictionary = {
     hoursValue: "To be confirmed",
     phone: "Phone",
     email: "Email",
-    instagram: "Instagram",
     directions: "Get directions",
     call: "Call",
     map: "Map",

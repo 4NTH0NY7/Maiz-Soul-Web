@@ -2,13 +2,15 @@ import { getStaples } from "@/data/menu";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionary";
 import { Container } from "@/components/layout/Container";
-import { MENU_LINK_PREFIX } from "@/components/menu/menu-links";
-import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
+import { menuHref } from "@/components/menu/menu-links";
+import { LightUp } from "@/components/motion/LightUp";
+import { Slide, Words } from "@/components/motion/Scroll";
+import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { formatPrice } from "@/lib/format";
 
 /**
  * Panel de luz como los de la pared del local: marco claro, superficie crema iluminada
- * y el dibujo en verde maíz. El resplandor cálido es la luz del panel, no un adorno.
+ * y el dibujo en verde maíz. El resplandor cálido lo pone <LightUp> al encenderse con el scroll.
  */
 function LightPanel({
   src,
@@ -23,7 +25,7 @@ function LightPanel({
   return (
     <span
       aria-hidden
-      className={`relative block aspect-[3/4] rounded-[5px] bg-[#e9d7bb] p-[6px] shadow-[0_0_0_1px_rgb(102_66_41/0.14),0_10px_24px_-10px_rgb(241_190_113/0.7),0_1px_3px_rgb(102_66_41/0.1)] sm:p-[5%] sm:shadow-[0_0_0_1px_rgb(102_66_41/0.08),0_18px_50px_-12px_rgb(241_190_113/0.55),0_2px_6px_rgb(102_66_41/0.08)] ${className ?? ""}`}
+      className={`relative block aspect-[3/4] rounded-[5px] bg-[#e9d7bb] p-[6px] shadow-[0_0_0_1px_rgb(102_66_41/0.14),0_1px_3px_rgb(102_66_41/0.1)] sm:p-[5%] sm:shadow-[0_0_0_1px_rgb(102_66_41/0.08),0_2px_6px_rgb(102_66_41/0.08)] ${className ?? ""}`}
     >
       <span className="flex size-full items-center justify-center rounded-[3px] bg-[radial-gradient(ellipse_at_50%_45%,#fffaf0_0%,#fdf1dc_70%,#f8e8cd_100%)] shadow-[inset_0_0_0_1px_rgb(102_66_41/0.08),inset_0_0_14px_rgb(241_190_113/0.3)]">
         <span
@@ -51,40 +53,40 @@ export function Alma({ lang, dict }: { lang: Locale; dict: Dictionary }) {
     >
       <Container>
         <div className="grid gap-x-16 gap-y-6 md:grid-cols-2 md:items-end">
-          <Reveal>
+          <Slide from="left" distance={140}>
             <h2 id="alma-titulo" className="max-w-[16ch] text-title">
               {t.title}
             </h2>
-          </Reveal>
-          <Reveal delay={0.08}>
+          </Slide>
+          <Slide from="right" distance={140}>
             <p className="max-w-[46ch] text-[1.125rem] leading-relaxed text-ink-soft">
               {t.p1}
             </p>
-          </Reveal>
+          </Slide>
         </div>
 
-        <Reveal className="mt-16 md:mt-24">
-          <p className="max-w-[34ch] font-display text-[1.5rem] leading-snug text-cafe md:text-[1.875rem]">
-            {t.p2}
-          </p>
-        </Reveal>
+        <div className="mt-16 md:mt-24">
+          <Words text={t.p2} className="max-w-[34ch] font-display text-[1.5rem] leading-snug text-cafe md:text-[1.875rem]" />
+        </div>
 
         <RevealGroup
           as="ul"
           className="mt-10 grid gap-y-10 border-t border-ink/12 pt-10 sm:grid-cols-3 sm:gap-x-10 sm:pt-12 md:mt-12 md:gap-x-16 md:pt-16"
         >
-          {staples.map((s) => (
+          {staples.map((s, i) => (
             <RevealItem as="li" key={s.id} className="sm:max-w-[13rem] md:max-w-[16.5rem]">
               {/* Todo el panel lleva a su sección del menú. Nombre y precio unidos por puntos, como en la carta impresa. */}
               <a
-                href={`${MENU_LINK_PREFIX}${s.category}`}
+                href={menuHref(lang, s.category)}
                 className="group flex h-full gap-6 rounded-[6px] max-sm:items-start sm:flex-col sm:gap-0"
               >
-                <LightPanel
-                  src={s.panel.src}
-                  ratio={s.panel.ratio}
-                  className="w-[7.25rem] shrink-0 transition-transform duration-300 ease-(--ease-out) sm:w-full [@media(hover:hover)]:group-hover:-translate-y-1"
-                />
+                <LightUp index={i} className="w-[7.25rem] shrink-0 sm:w-full">
+                  <LightPanel
+                    src={s.panel.src}
+                    ratio={s.panel.ratio}
+                    className="w-full transition-transform duration-300 ease-(--ease-out) [@media(hover:hover)]:group-hover:-translate-y-1"
+                  />
+                </LightUp>
                 <div className="flex min-w-0 flex-1 flex-col">
                   <h3 className="font-display text-[1.75rem] leading-none sm:mt-8 md:text-[2rem]">{s.name}</h3>
                   <p className="mt-3 text-[1rem] leading-relaxed text-ink-soft">{s.line}</p>

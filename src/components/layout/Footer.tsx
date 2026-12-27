@@ -1,36 +1,26 @@
 import { brand } from "@/data/brand";
-import { social } from "@/data/social";
 import type { Dictionary } from "@/i18n/dictionary";
 import { Container } from "./Container";
 import { Logo } from "@/components/ui/Logo";
+import { Rise } from "@/components/motion/Scroll";
 
-/** Cierre: la frase de la casa, los datos y la firma a todo el ancho. */
+/** Cierre: la frase de la casa y la firma a todo el ancho. Los datos de contacto quedan en "Visítanos", justo arriba. */
 export function Footer({ dict }: { dict: Dictionary }) {
-  const link = "link-line inline-flex min-h-11 items-center";
   return (
-    <footer className="overflow-hidden border-t border-ink/10 bg-paper pb-28 pt-20 text-ink md:pb-12 md:pt-32">
+    <footer className="overflow-hidden border-t border-ink/10 bg-paper pb-28 pt-16 text-ink md:pb-12 md:pt-24">
       <Container className="flex flex-col gap-12 md:flex-row md:items-end md:justify-between">
         <div className="flex flex-col gap-6">
           <p className="max-w-[22ch] font-display text-[clamp(1.6rem,1.2rem+1.4vw,2.4rem)] leading-tight">
             {dict.footer.closing}
           </p>
         </div>
-        <div className="flex flex-col text-[0.9375rem] md:items-end md:text-right">
-          <a href={brand.maps.url} target="_blank" rel="noopener noreferrer" className={link}>
-            {brand.address.oneLine}
-          </a>
-          <a href={brand.contact.phoneHref} className={link}>
-            {brand.contact.phone}
-          </a>
-          <a href={social.instagram.url} target="_blank" rel="noopener noreferrer" className={link}>
-            {social.instagram.handle}
-          </a>
-        </div>
       </Container>
 
-      <Container className="mt-20 md:mt-28">
+      <Container className="mt-12 md:mt-16">
         <div className="border-t border-ink/12 pt-8 md:pt-10">
-          <Logo className="w-full text-cafe" />
+          <Rise>
+            <Logo className="w-full text-cafe" />
+          </Rise>
         </div>
         <div className="mt-6 flex flex-col gap-2 text-[0.8125rem] text-ink-soft sm:flex-row sm:justify-between">
           <span>{brand.fullName}</span>
