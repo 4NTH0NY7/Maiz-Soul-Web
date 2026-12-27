@@ -11,7 +11,7 @@ import {
   type KeyboardEvent,
 } from "react";
 import type { MenuCategory } from "@/data/menu";
-import type { PriceLabels } from "@/components/ui/Price";
+import type { MenuListLabels } from "./MenuGroupList";
 import { cn } from "@/lib/cn";
 import { MenuGroupList } from "./MenuGroupList";
 import { MENU_LINK_PREFIX } from "./menu-links";
@@ -24,7 +24,7 @@ const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
 type MenuTabsProps = {
   categories: MenuCategory[];
-  labels: PriceLabels & { tabs: string };
+  labels: MenuListLabels & { tabs: string };
   /** id de la sección que contiene el menú, para llevar la vista hasta ella. */
   sectionId?: string;
 };

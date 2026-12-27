@@ -11,7 +11,7 @@ export function Visit({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const t = dict.visit;
   const link = "link-line inline-flex min-h-11 items-center";
   return (
-    <section id="visita" aria-labelledby="visita-titulo" className="border-t border-ink/10 bg-paper py-20 md:py-40">
+    <section id="visita" aria-labelledby="visita-titulo" className="border-t border-ink/10 bg-paper py-14 md:py-24">
       <Container className="grid gap-14 md:grid-cols-[1fr_1.2fr] md:gap-20">
         <Reveal className="flex flex-col gap-10">
           <h2 id="visita-titulo" className="text-title">

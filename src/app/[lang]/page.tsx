@@ -9,6 +9,7 @@ import { Alma } from "@/components/sections/Alma";
 import { Featured } from "@/components/sections/Featured";
 import { MenuSection } from "@/components/sections/MenuSection";
 import { SeasonalDrinks } from "@/components/sections/SeasonalDrinks";
+import { About } from "@/components/sections/About";
 import { Social } from "@/components/sections/Social";
 import { Visit } from "@/components/sections/Visit";
 
@@ -22,10 +23,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <Header lang={lang} dict={dict} />
       <main>
         <Hero lang={lang} dict={dict} />
-        <Alma dict={dict} />
+        <Alma lang={lang} dict={dict} />
         <Featured lang={lang} dict={dict} />
         <MenuSection lang={lang} dict={dict} />
         <SeasonalDrinks lang={lang} dict={dict} />
+        <About dict={dict} />
         <Social dict={dict} />
         <Visit lang={lang} dict={dict} />
       </main>

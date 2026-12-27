@@ -56,7 +56,7 @@ export function RevealGroup({
 }: {
   children: ReactNode;
   className?: string;
-  as?: "div" | "ul" | "ol";
+  as?: "div" | "ul" | "ol" | "dl";
 }) {
   const Tag = motion[as];
   return (

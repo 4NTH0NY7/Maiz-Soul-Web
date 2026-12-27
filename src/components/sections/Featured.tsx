@@ -13,7 +13,7 @@ export function Featured({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const labels = { ask: dict.menu.ask, pending: dict.menu.pending, cta: dict.featured.cta };
 
   return (
-    <section aria-labelledby="destacados-titulo" className="bg-paper py-20 md:py-36">
+    <section aria-labelledby="destacados-titulo" className="bg-paper py-14 md:py-24">
       <Container>
         <Reveal className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-12">
           <h2 id="destacados-titulo" className="text-title">

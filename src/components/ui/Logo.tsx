@@ -1,20 +1,37 @@
 import { cn } from "@/lib/cn";
-import { CornMark } from "./CornMark";
 
 /**
- * Logotipo horizontal: símbolo + "MAÍZ SOUL / BY TÍA YAYA".
- * Versión tipográfica provisional; sustituir por el SVG oficial de la marca.
+ * Logo oficial, versión monocromática horizontal (manual de marca, p. 4), vectorizado a SVG.
+ * Se pinta como máscara para tomar el color del texto: verde maíz en la barra,
+ * café en la firma del pie.
  */
-export function Logo({ className, compact = false }: { className?: string; compact?: boolean }) {
+const SRC = "/brand/logo-horizontal.svg";
+
+export function Logo({
+  className,
+  label,
+}: {
+  className?: string;
+  /** Texto accesible; omitir cuando el contenedor ya lo nombra. */
+  label?: string;
+}) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <CornMark className={cn("text-maiz", compact ? "h-9 w-auto" : "h-12 w-auto")} strokeWidth={5} />
-      <span className="flex flex-col leading-none">
-        <span className={cn("font-display uppercase tracking-[-0.01em]", compact ? "text-[1.35rem]" : "text-[1.7rem]")}>
-          Maíz Soul
-        </span>
-        <span className="mt-1 text-[0.75rem] tracking-[0.18em] uppercase">by Tía Yaya</span>
-      </span>
-    </span>
+    <span
+      role={label ? "img" : undefined}
+      aria-label={label}
+      aria-hidden={label ? undefined : true}
+      className={cn("block bg-current", className)}
+      style={{
+        aspectRatio: "2555 / 690",
+        maskImage: `url(${SRC})`,
+        WebkitMaskImage: `url(${SRC})`,
+        maskSize: "contain",
+        WebkitMaskSize: "contain",
+        maskRepeat: "no-repeat",
+        WebkitMaskRepeat: "no-repeat",
+        maskPosition: "left center",
+        WebkitMaskPosition: "left center",
+      }}
+    />
   );
 }

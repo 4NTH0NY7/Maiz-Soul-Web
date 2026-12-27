@@ -1,21 +1,29 @@
 import Image from "next/image";
-import { getDrinks, season } from "@/data/menu";
+import { getSignatureCoffee, season } from "@/data/menu";
 import type { Locale } from "@/i18n/config";
 import { fill, type Dictionary } from "@/i18n/dictionary";
 import { Container } from "@/components/layout/Container";
+import { MENU_LINK_PREFIX } from "@/components/menu/menu-links";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { TiltCard } from "@/components/motion/TiltCard";
+import { formatPrice } from "@/lib/format";
 
+/**
+ * Café: la bebida de temporada en el arco (foto real) y el café de autor de la casa,
+ * con su precio único. Enlaza a la pestaña de café del menú.
+ */
 export function SeasonalDrinks({ lang, dict }: { lang: Locale; dict: Dictionary }) {
-  const drinks = getDrinks(lang);
-  const lead = drinks.find((d) => d.image);
+  const coffees = getSignatureCoffee(lang);
+  const prices = [...new Set(coffees.map((c) => c.price).filter((p): p is number => typeof p === "number"))];
+  const single = prices.length === 1 ? formatPrice(prices[0]) : null;
   const seasonLabel = season.label[lang];
   const t = dict.cafe;
+  const lead = season.active ? season.drink : null;
 
   return (
-    <section id="cafe" aria-labelledby="cafe-titulo" className="border-t border-ink/10 bg-paper py-20 md:py-44">
+    <section id="cafe" aria-labelledby="cafe-titulo" className="border-t border-ink/10 bg-paper py-14 md:py-24">
       <Container className="grid gap-10 md:grid-cols-[1fr_1fr] md:items-center md:gap-24">
-        {lead?.image ? (
+        {lead ? (
           <Reveal>
             <figure className="mx-auto flex w-full max-w-[30rem] flex-col gap-6">
               <div className="relative p-3 sm:p-4">
@@ -24,7 +32,7 @@ export function SeasonalDrinks({ lang, dict }: { lang: Locale; dict: Dictionary 
                 <TiltCard className="overflow-hidden rounded-t-full" options={TILT}>
                   <Image
                     src={lead.image.src}
-                    alt={lead.image.alt}
+                    alt={lead.image.alt[lang]}
                     width={920}
                     height={900}
                     sizes="(min-width: 768px) 30rem, 92vw"
@@ -44,20 +52,31 @@ export function SeasonalDrinks({ lang, dict }: { lang: Locale; dict: Dictionary 
             <h2 id="cafe-titulo" className="text-title">
               {t.title}
             </h2>
-            <p className="max-w-[40ch] text-[1.125rem] leading-relaxed text-ink-soft">
+            <p className="max-w-[42ch] text-[1.125rem] leading-relaxed text-ink-soft">
               {fill(t.body, { season: seasonLabel })}
             </p>
           </Reveal>
 
-          <RevealGroup as="ul" className="flex flex-col divide-y divide-ink/10 border-y border-ink/12">
-            {drinks.map((d) => (
-              <RevealItem as="li" key={d.id} className="flex flex-col gap-1 py-5">
-                <span className="font-display text-[1.5rem] leading-tight">{d.name}</span>
-                <span className="text-[1rem] text-ink-soft">{d.description}</span>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-          <p className="text-[0.9375rem] text-ink-soft">{t.foot}</p>
+          <div className="border-y border-ink/12 py-6">
+            {single ? (
+              <p className="mb-4 font-display text-[1.375rem] leading-none text-cafe">{fill(t.price, { price: single })}</p>
+            ) : null}
+            <RevealGroup as="ul" className="grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
+              {coffees.map((c) => (
+                <RevealItem as="li" key={c.id} className="flex flex-col">
+                  <span className="font-display text-[1.25rem] leading-snug">{c.name}</span>
+                  {c.description ? <span className="text-[0.9375rem] text-ink-soft">{c.description}</span> : null}
+                </RevealItem>
+              ))}
+            </RevealGroup>
+          </div>
+
+          <a
+            href={`${MENU_LINK_PREFIX}cafe`}
+            className="inline-flex h-11 shrink-0 items-center self-start rounded-full bg-maiz px-6 text-[0.9375rem] font-medium whitespace-nowrap text-crema transition-colors duration-200 [@media(hover:hover)]:hover:bg-cafe focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maiz"
+          >
+            {t.more}
+          </a>
         </div>
       </Container>
     </section>

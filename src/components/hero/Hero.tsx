@@ -1,5 +1,5 @@
 import { brand } from "@/data/brand";
-import { getItem, menuStats } from "@/data/menu";
+import { getItem, heroCoffee, menuStats } from "@/data/menu";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionary";
 import { Container } from "@/components/layout/Container";
@@ -10,17 +10,17 @@ import { HeroPlates } from "./HeroPlates";
 import { SplineHero } from "./SplineHero";
 
 /**
- * Portada: platos reales a la izquierda (o la escena 3D si algún día hay una),
+ * Portada: el café de autor protagonista y Corn Ribs a la izquierda (o la escena 3D si algún día hay una),
  * titular y acción a la derecha, y debajo cifras reales de la carta.
  */
 export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const t = dict.hero;
   const stats = menuStats(lang);
-  const corn = getItem(lang, "corn-ribs");
-  const badge = { name: corn?.name ?? "Corn Ribs", price: corn?.price ? formatPrice(corn.price) : "" };
+  const coffee = getItem(lang, heroCoffee.itemId);
+  const badge = { name: coffee?.name ?? "Pistachio Signature", price: coffee?.price ? formatPrice(coffee.price) : "" };
 
   return (
-    <section id="inicio" className="relative isolate overflow-hidden bg-paper pb-14 pt-24 md:pb-24 md:pt-32">
+    <section id="inicio" className="relative isolate overflow-hidden bg-paper pb-14 pt-24 md:flex md:min-h-svh md:items-center md:pb-16 md:pt-28">
       {/* Ola suave detrás de la mitad inferior, como un mantel */}
       <svg
         aria-hidden
@@ -31,7 +31,7 @@ export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
         <path fill="currentColor" d="M0 120C240 40 420 40 660 110s420 100 780-30V320H0Z" />
       </svg>
 
-      <Container className="grid items-center gap-8 md:grid-cols-[1.05fr_1fr] md:gap-14 lg:gap-20">
+      <Container className="grid items-center gap-8 md:grid-cols-[1.15fr_1fr] md:gap-10 lg:gap-14">
         <SplineHero sceneUrl={brand.spline.sceneUrl} timeoutMs={brand.spline.timeoutMs} className="mx-auto w-full max-w-[21rem] sm:max-w-[26rem] md:max-w-none">
           <HeroPlates alt={t.platesAlt} badge={badge} />
         </SplineHero>
@@ -62,7 +62,7 @@ export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
               {[
                 [stats.dishes, t.stats.dishes],
                 [stats.categories, t.stats.categories],
-                [stats.drinks, t.stats.drinks],
+                [stats.signature, t.stats.signature],
               ].map(([n, label]) => (
                 <div key={label} className="flex flex-col-reverse justify-end gap-1.5">
                   <dt className="text-[0.8125rem] leading-snug text-ink-soft sm:text-[0.875rem]">{label}</dt>

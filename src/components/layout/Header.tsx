@@ -16,6 +16,7 @@ export function Header({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const links = [
     { href: "#menu", label: t.menu, hideOnPhone: false },
     { href: "#cafe", label: t.cafe, hideOnPhone: true },
+    { href: "#nosotros", label: t.about, hideOnPhone: true },
     { href: "#visita", label: t.visit, hideOnPhone: true },
   ];
   const other = otherLocale(lang);
@@ -31,7 +32,7 @@ export function Header({ lang, dict }: { lang: Locale; dict: Dictionary }) {
     >
       <div className="relative mx-auto flex h-[4.5rem] w-full max-w-[84rem] items-center justify-between gap-3 px-5 sm:px-8 lg:px-12">
         <a href="#inicio" rel="home" className="press -m-1 rounded-md p-1" aria-label={brand.fullName}>
-          <Logo compact className="text-maiz-deep" />
+          <Logo className="h-10 text-maiz md:h-12" />
         </a>
 
         <nav aria-label={t.label} className="flex items-center gap-0.5 max-md:ml-auto sm:gap-2 md:absolute md:left-1/2 md:-translate-x-1/2">
@@ -66,9 +67,13 @@ export function Header({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           </a>
           <a
             href={brand.contact.phoneHref}
-            className="press hidden min-h-11 items-center rounded-full bg-cafe px-5 text-[0.9375rem] font-medium tracking-[0.02em] text-paper hover:bg-maiz-deep md:inline-flex"
+            aria-label={`${dict.hero.callTo} ${brand.contact.phone}`}
+            className="press hidden min-h-11 items-center gap-2 rounded-full bg-cafe pl-4 pr-5 text-[0.9375rem] font-medium tracking-[0.02em] text-paper hover:bg-maiz-deep md:inline-flex"
           >
-            {brand.contact.phone}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-4">
+              <path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z" />
+            </svg>
+            {t.call}
           </a>
         </div>
       </div>
