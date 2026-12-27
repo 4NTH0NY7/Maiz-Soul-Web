@@ -21,7 +21,7 @@ function preferredLocale(request: NextRequest): Locale {
 
 export function proxy(request: NextRequest) {
   const url = request.nextUrl.clone();
-  url.pathname = `/${preferredLocale(request)}`;
+  url.pathname = `/${preferredLocale(request)}/`;
   return NextResponse.redirect(url);
 }
 

@@ -56,7 +56,7 @@ export function Header({ lang, dict }: { lang: Locale; dict: Dictionary }) {
 
         <div className="flex items-center gap-1 sm:gap-2">
           <a
-            href={`/${other}`}
+            href={`/${other}/`}
             hrefLang={other}
             lang={other}
             aria-label={t.switchLabel}

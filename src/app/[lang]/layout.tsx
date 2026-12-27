@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   return {
     title: dict.meta.title,
     description: dict.meta.description,
-    alternates: { languages: { "es-US": "/es", "en-US": "/en" } },
+    alternates: { languages: { "es-US": "/es/", "en-US": "/en/" } },
     openGraph: {
       title: brand.fullName,
       description: dict.meta.ogDescription,
