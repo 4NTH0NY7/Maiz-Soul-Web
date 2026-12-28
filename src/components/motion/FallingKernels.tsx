@@ -51,6 +51,12 @@ const KERNELS = [
 
 const FADE = 0.07; // fracción de la página que tarda cada grano en desaparecer
 const BEHIND = 900; // px de scroll desde arriba: los "back" pasan por detrás desde aquí
+/* Los dos granos del centro (los desenfocados, soft > 0) se turnan según la sección por la que pasan:
+   cada uno va por delante en las suyas y por detrás en las demás, así nunca están los dos delante a la vez.
+   Orden de <main>: 0 portada, 1 Alma, 2 destacados, 3 menú, 4 café, 5 nosotros, 6 redes, 7 visítanos.
+   El cambio cae en el espacio en blanco entre secciones. */
+const MID_FRONT: Record<number, number[]> = { 4: [2, 4, 6], 5: [1, 3, 5, 7] };
+const YIELD_TO: Record<number, number> = { 5: 4 }; // en un cruce entre secciones, el 5 cede al 4
 
 type Kernel = (typeof KERNELS)[number];
 /** Inicio y final en px del contenedor, y el scroll total de la página. */
@@ -67,6 +73,35 @@ const clamp01 = (v: number) => Math.min(Math.max(v, 0), 1);
 const easeInOutSine = (t: number) => -(Math.cos(Math.PI * t) - 1) / 2;
 const easeOutQuad = (t: number) => 1 - (1 - t) * (1 - t);
 
+/* Posición en el contenedor según el momento de la erupción (T, s) y lo bajado (px). */
+function place(i: number, path: Path | undefined, T: number, v: number) {
+  if (!path) return { x: 0, y: 0 };
+  const k = KERNELS[i];
+  const tm = timing(k);
+  const px = v * path.scroll;
+  const top = Math.min(k.apex, path.y0 - 160); // todos suben hasta arriba, también los de abajo
+  const band = Math.max(k.band * path.vh, top + 160); // franja donde termina de caer, siempre más abajo que la cima
+  const end = path.y1 - path.scroll; // dónde queda en pantalla al llegar al final de la página
+  const target = band + (end - band) * (px / path.scroll); // su franja, que va bajando con el scroll
+  const start = path.y0 - px; // su sitio en la portada, visto en pantalla
+  const up = clamp01((T - tm.delay) / tm.rise);
+  const down = clamp01((T - tm.delay - tm.rise) / tm.fall);
+  const sy =
+    down > 0
+      ? top + (target - top) * easeInOutSine(down) // cae: acelera y se calma al llegar a su franja
+      : start + (top - start) * easeOutQuad(up); // sale disparado y frena arriba
+  /* Se abre a su carril mientras sube y está arriba: cuando vuelve a aparecer ya viene por su lado. */
+  const side = easeInOutSine(clamp01((T - tm.delay - 0.12) / (tm.rise + tm.fall * 0.6)));
+  return { x: path.x0 + (path.x1 - path.x0) * side, y: sy + px };
+}
+
+/** ¿Va este grano del centro por delante, por la sección en la que está? */
+function midFront(i: number, path: Path | undefined, sections: [number, number][], T: number, v: number) {
+  const mid = place(i, path, T, v).y + KERNELS[i].s / 2;
+  const n = sections.findIndex(([a, b]) => mid >= a && mid < b);
+  return MID_FRONT[i]?.includes(n) ?? false;
+}
+
 function Grain({
   k,
   i,
@@ -74,6 +109,7 @@ function Grain({
   s,
   p,
   paths,
+  sections,
   copy,
 }: {
   k: Kernel;
@@ -83,30 +119,13 @@ function Grain({
   s: MotionValue<number>;
   p: MotionValue<number>;
   paths: { current: Path[] };
+  /** Límites [arriba, abajo] en px del contenedor de cada sección de <main>. */
+  sections: { current: [number, number][] };
   copy: "front" | "back";
 }) {
   const dir = k.end[0] < 0.5 ? -1 : 1;
   const tm = timing(k);
-  /* Posición en el contenedor según el momento de la erupción (T, s) y lo bajado (px). */
-  const at = (T: number, v: number) => {
-    const path = paths.current[i];
-    if (!path) return { x: 0, y: 0 };
-    const px = v * path.scroll;
-    const top = Math.min(k.apex, path.y0 - 160); // todos suben hasta arriba, también los de abajo
-    const band = Math.max(k.band * path.vh, top + 160); // franja donde termina de caer, siempre más abajo que la cima
-    const end = path.y1 - path.scroll; // dónde queda en pantalla al llegar al final de la página
-    const target = band + (end - band) * (px / path.scroll); // su franja, que va bajando con el scroll
-    const start = path.y0 - px; // su sitio en la portada, visto en pantalla
-    const up = clamp01((T - tm.delay) / tm.rise);
-    const down = clamp01((T - tm.delay - tm.rise) / tm.fall);
-    const sy =
-      down > 0
-        ? top + (target - top) * easeInOutSine(down) // cae: acelera y se calma al llegar a su franja
-        : start + (top - start) * easeOutQuad(up); // sale disparado y frena arriba
-    /* Se abre a su carril mientras sube y está arriba: cuando vuelve a aparecer ya viene por su lado. */
-    const side = easeInOutSine(clamp01((T - tm.delay - 0.12) / (tm.rise + tm.fall * 0.6)));
-    return { x: path.x0 + (path.x1 - path.x0) * side, y: sy + px };
-  };
+  const at = (T: number, v: number) => place(i, paths.current[i], T, v);
   const x = useTransform([t, s], ([T, v]: number[]) => at(T, v).x);
   const y = useTransform([t, s], ([T, v]: number[]) => at(T, v).y);
   const rotate = useTransform([t, p], ([T, v]: number[]) => k.r + dir * (160 * clamp01(T / TOTAL) + 720 * v));
@@ -115,7 +134,12 @@ function Grain({
   const opacity = useTransform([t, s], ([T, v]: number[]) => {
     const fade = 1 - clamp01((v - k.out) / FADE);
     if (k.layer === "front") return copy === "front" ? fade : 0;
-    const behind = T >= tm.delay + tm.rise + tm.fall * 0.15 || v * (paths.current[i]?.scroll ?? 0) >= BEHIND;
+    let behind = T >= tm.delay + tm.rise + tm.fall * 0.15 || v * (paths.current[i]?.scroll ?? 0) >= BEHIND;
+    if (behind && k.soft && midFront(i, paths.current[i], sections.current, T, v)) {
+      /* Si el otro del centro ya va por delante, este espera detrás: nunca los dos a la vez. */
+      const other = YIELD_TO[i];
+      behind = other !== undefined && midFront(other, paths.current[other], sections.current, T, v);
+    }
     return (copy === "back") === behind ? fade : 0;
   });
   const drop =
@@ -144,6 +168,7 @@ function Grain({
 export function FallingKernels() {
   const layerRef = useRef<HTMLDivElement>(null);
   const paths = useRef<Path[]>([]);
+  const sections = useRef<[number, number][]>([]);
   const [ready, setReady] = useState(false);
   const reduce = useReducedMotion();
   const { scrollY, scrollYProgress } = useScroll();
@@ -184,6 +209,10 @@ export function FallingKernels() {
         vh: window.innerHeight,
       }));
       // Vuelve a calcular con las medidas nuevas.
+      sections.current = [...wrap.querySelectorAll(":scope > main > section")].map((el) => {
+        const r = el.getBoundingClientRect();
+        return [r.top - w.top, r.bottom - w.top];
+      });
       t.set(t.get() + 1e-6);
       setReady(true);
     };
@@ -215,7 +244,7 @@ export function FallingKernels() {
       )}
     >
       {KERNELS.map((k, i) => (
-        <Grain key={i} k={k} i={i} t={t} s={s} p={p} paths={paths} copy={which} />
+        <Grain key={i} k={k} i={i} t={t} s={s} p={p} paths={paths} sections={sections} copy={which} />
       ))}
     </div>
   );
