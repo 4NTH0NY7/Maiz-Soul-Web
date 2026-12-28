@@ -173,3 +173,24 @@
     display: none;
   }
 }
+
+/* Granos que caen por la página: un vaivén lento y continuo, para que nunca se queden muertos en el aire
+   cuando se deja de bajar. Amplitud y ritmo por grano en --float-y, --float-r y la duración. */
+@keyframes kernel-float {
+  from {
+    transform: translateY(calc(var(--float-y, 5px) * -1)) rotate(calc(var(--float-r, 6deg) * -1));
+  }
+  to {
+    transform: translateY(var(--float-y, 5px)) rotate(var(--float-r, 6deg));
+  }
+}
+
+.kernel-float {
+  animation: kernel-float 4s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kernel-float {
+    animation: none;
+  }
+}

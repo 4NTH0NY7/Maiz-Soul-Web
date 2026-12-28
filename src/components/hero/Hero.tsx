@@ -21,7 +21,7 @@ export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const badge = { name: coffee?.name ?? "Pistachio Signature", price: coffee?.price ? formatPrice(coffee.price) : "" };
 
   return (
-    <section id="inicio" className="relative isolate overflow-hidden bg-paper pb-14 pt-24 md:flex md:min-h-svh md:items-center md:pb-16 md:pt-28">
+    <section id="inicio" className="relative isolate overflow-x-clip pb-14 pt-24 md:flex md:min-h-svh md:items-center md:pb-16 md:pt-28">
       {/* Ola suave detrás de la mitad inferior, como un mantel */}
       <svg
         aria-hidden

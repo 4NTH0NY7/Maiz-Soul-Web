@@ -12,7 +12,7 @@ import { SeasonalDrinks } from "@/components/sections/SeasonalDrinks";
 import { About } from "@/components/sections/About";
 import { Social } from "@/components/sections/Social";
 import { Visit } from "@/components/sections/Visit";
-import { KernelPass } from "@/components/motion/Scroll";
+import { FallingKernels } from "@/components/motion/FallingKernels";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -22,19 +22,21 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   return (
     <>
       <Header lang={lang} dict={dict} />
-      <main className="overflow-x-clip">
-        <Hero lang={lang} dict={dict} />
-        <Alma lang={lang} dict={dict} />
-        <Featured lang={lang} dict={dict} />
-        <KernelPass side="right" size={30} />
-        <MenuTeaser lang={lang} dict={dict} />
-        <SeasonalDrinks lang={lang} dict={dict} />
-        <KernelPass side="left" size={26} />
-        <About dict={dict} />
-        <Social dict={dict} />
-        <Visit lang={lang} dict={dict} />
-      </main>
-      <Footer dict={dict} />
+      {/* Contenedor de la página y del pie: los granos caen por todo él, unos por delante y otros por detrás */}
+      <div className="relative isolate overflow-x-clip">
+        <FallingKernels />
+        <main>
+          <Hero lang={lang} dict={dict} />
+          <Alma lang={lang} dict={dict} />
+          <Featured lang={lang} dict={dict} />
+          <MenuTeaser lang={lang} dict={dict} />
+          <SeasonalDrinks lang={lang} dict={dict} />
+          <About dict={dict} />
+          <Social dict={dict} />
+          <Visit lang={lang} dict={dict} />
+        </main>
+        <Footer dict={dict} />
+      </div>
       <MobileActionBar lang={lang} dict={dict} />
     </>
   );

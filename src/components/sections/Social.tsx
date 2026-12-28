@@ -2,7 +2,6 @@ import { social } from "@/data/social";
 import type { Dictionary } from "@/i18n/dictionary";
 import { Container } from "@/components/layout/Container";
 import { Reveal } from "@/components/motion/Reveal";
-import { Unveil } from "@/components/motion/Scroll";
 
 function InstagramIcon({ className }: { className?: string }) {
   return (
@@ -18,23 +17,21 @@ function InstagramIcon({ className }: { className?: string }) {
 export function Social({ dict }: { dict: Dictionary }) {
   const t = dict.social;
   return (
-    <section aria-labelledby="redes-titulo" className="bg-paper py-14 md:py-24">
+    <section aria-labelledby="redes-titulo" className="py-14 md:py-24">
       <Container>
         <Reveal className="flex flex-col gap-6 border-y border-ink/12 py-10 md:flex-row md:items-end md:justify-between md:gap-12 md:py-12">
           <div className="flex flex-col gap-3">
             <h2 id="redes-titulo" className="font-display text-[1.375rem] leading-tight text-cafe md:text-[1.625rem]">
               {t.title}
             </h2>
-            <Unveil className="self-start">
-              <a
-                href={social.instagram.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-line font-display text-title tracking-[-0.01em] text-maiz-deep"
-              >
-                {social.instagram.handle}
-              </a>
-            </Unveil>
+            <a
+              href={social.instagram.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-line self-start font-display text-title tracking-[-0.01em] text-maiz-deep"
+            >
+              {social.instagram.handle}
+            </a>
           </div>
           <div className="flex flex-col md:items-end">
             <a

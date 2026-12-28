@@ -21,7 +21,7 @@ export function MenuTeaser({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   }));
 
   return (
-    <section id="menu" aria-labelledby="menu-titulo" className="border-t border-ink/10 bg-paper py-14 md:py-24">
+    <section id="menu" aria-labelledby="menu-titulo" className="border-t border-ink/10 py-14 md:py-24">
       <Container>
         <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-12">
           <div className="flex flex-col gap-4">

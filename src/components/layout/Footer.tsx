@@ -7,7 +7,7 @@ import { Rise } from "@/components/motion/Scroll";
 /** Cierre: la frase de la casa y la firma a todo el ancho. Los datos de contacto quedan en "Visítanos", justo arriba. */
 export function Footer({ dict }: { dict: Dictionary }) {
   return (
-    <footer className="overflow-hidden border-t border-ink/10 bg-paper pb-28 pt-16 text-ink md:pb-12 md:pt-24">
+    <footer className="overflow-hidden border-t border-ink/10 pb-28 pt-16 text-ink md:pb-12 md:pt-24">
       <Container className="flex flex-col gap-12 md:flex-row md:items-end md:justify-between">
         <div className="flex flex-col gap-6">
           <p className="max-w-[22ch] font-display text-[clamp(1.6rem,1.2rem+1.4vw,2.4rem)] leading-tight">

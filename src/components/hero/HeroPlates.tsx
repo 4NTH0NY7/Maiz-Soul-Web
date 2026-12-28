@@ -4,21 +4,8 @@ import Image from "next/image";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
 import { useEffect, useRef, type ReactNode } from "react";
 import { dishPhotos, heroCoffee } from "@/data/menu";
-import { KernelArt } from "@/components/ui/KernelArt";
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
-
-/* Granos de maíz sueltos alrededor del café: la forma del grano del dibujo de la marca, en amarillo
-   maíz con su germen pálido, con volumen: luz arriba a la izquierda, borde en sombra,
-   germen hundido y una sombra suave debajo.
-   x/y en % del escenario, s = ancho en px, d = profundidad para el parallax, blur = barrido de movimiento a lo largo del grano (0 = nítido). */
-const KERNELS = [
-  { x: 7, y: 13, s: 34, r: -24, d: 1.4, blur: 0 },
-  { x: 85, y: 6, s: 26, r: 28, d: 0.8, blur: 0 },
-  { x: 85, y: 78, s: 46, r: 22, d: 1.9, blur: 2.6 },
-  { x: 3, y: 71, s: 24, r: -38, d: 0.6, blur: 0 },
-  { x: 49, y: 95, s: 29, r: 42, d: 1.2, blur: 0 },
-] as const;
 
 type Pointer = { x: MotionValue<number>; y: MotionValue<number> };
 
@@ -29,33 +16,6 @@ function Drift({ depth, pointer, children }: { depth: number; pointer: Pointer; 
   return <motion.div style={{ x, y }}>{children}</motion.div>;
 }
 
-function Kernel({ k, progress, pointer }: { k: (typeof KERNELS)[number]; progress: MotionValue<number>; pointer: Pointer }) {
-  /* Al bajar, cada grano sube según su profundidad y se abre hacia su lado: se dispersan. */
-  const out = (k.x - 50) / 50;
-  const y = useTransform([progress, pointer.y], ([p, q]: number[]) => -200 * k.d * p + q * 16 * k.d);
-  const x = useTransform([progress, pointer.x], ([p, q]: number[]) => out * 140 * p + q * 16 * k.d);
-  const spin = useTransform(progress, [0, 1], [k.r, k.r + 220 * Math.sign(out || 1)]);
-  const shadow = "drop-shadow(0 5px 4px rgb(102 66 41 / 0.26)) drop-shadow(0 1px 1px rgb(102 66 41 / 0.22))";
-  return (
-    <motion.svg
-      viewBox="0 0 40 45"
-      aria-hidden
-      style={{
-        left: `${k.x}%`,
-        top: `${k.y}%`,
-        width: k.s,
-        x,
-        y,
-        rotate: spin,
-        filter: shadow,
-      }}
-      className="absolute overflow-visible"
-    >
-      <KernelArt blur={k.blur} />
-    </motion.svg>
-  );
-}
-
 type HeroPlatesProps = {
   alt: string;
   badge: { name: string; price: string };
@@ -63,7 +23,7 @@ type HeroPlatesProps = {
 
 /**
  * Composición de portada con fotos reales: el Pistachio Signature al frente, Corn Ribs detrás,
- * un sello de precio y granos de maíz sueltos. Cada pieza se asienta al cargar y
+ * y un sello de precio (los granos de maíz que salen de aquí están en FallingKernels). Cada pieza se asienta al cargar y
  * se separa un poco con el scroll (planos a distinta profundidad). Con el mouse, cada plano se corre
  * según su profundidad y el conjunto se inclina en 3D.
  */
@@ -83,8 +43,6 @@ export function HeroPlates({ alt, badge }: HeroPlatesProps) {
   const rBack = useTransform(scrollYProgress, [0, 1], [0, depth(38)]);
   const yBadge = useTransform(scrollYProgress, [0, 1], [0, depth(-40)]);
   const rBadge = useTransform(scrollYProgress, [0, 1], [0, depth(30)]);
-  const kernels = useTransform(scrollYProgress, (v) => (reduce ? 0 : v));
-
   /* Mouse: -0.5 a 0.5 respecto al centro del escenario, suavizado con un resorte.
      Solo con mouse o trackpad; en táctil y con "reducir movimiento" se queda quieto. */
   const rawX = useMotionValue(0);
@@ -167,7 +125,7 @@ export function HeroPlates({ alt, badge }: HeroPlatesProps) {
 
   return (
     <figure className="mx-auto w-full max-w-[42rem] md:max-w-[min(42rem,calc(100svh-11rem))]">
-      <div ref={ref} className="relative aspect-square w-full [perspective:1400px]">
+      <div ref={ref} data-kernel-stage className="relative aspect-square w-full [perspective:1400px]">
       <motion.div style={{ rotateX, rotateY }} className="absolute inset-0">
         {/* Disco de luz y aro fino detrás de los platos */}
         <div aria-hidden className="absolute inset-[6%] rounded-full bg-crema-soft" />
@@ -248,9 +206,6 @@ export function HeroPlates({ alt, badge }: HeroPlatesProps) {
           </motion.div>
         ))}
 
-        {KERNELS.map((k) => (
-          <Kernel key={`${k.x}-${k.y}`} k={k} progress={kernels} pointer={pointer} />
-        ))}
       </motion.div>
       </div>
     </figure>

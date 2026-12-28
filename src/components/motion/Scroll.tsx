@@ -11,7 +11,6 @@ import {
   type MotionValue,
 } from "motion/react";
 import { useEffect, useRef, type ReactNode } from "react";
-import { KernelArt } from "@/components/ui/KernelArt";
 import { cn } from "@/lib/cn";
 
 /*
@@ -95,17 +94,6 @@ export function Words({ text, className }: { text: string; className?: string })
   );
 }
 
-/** Se desliza en horizontal mientras su bloque cruza la pantalla (de `fromX` a 0, en %). */
-export function Glide({ children, fromX = 30, className }: { children: ReactNode; fromX?: number; className?: string }) {
-  const { ref, p } = useProgress(["start end", "center 55%"]);
-  const x = useTransform(p, [0, 1], [`${fromX}%`, "0%"]);
-  return (
-    <div ref={ref} className={className}>
-      <motion.div style={{ x }}>{children}</motion.div>
-    </div>
-  );
-}
-
 /** Gira hasta quedar derecho mientras entra en pantalla (para la foto de un plato). */
 export function Spin({ children, from = -24, className }: { children: ReactNode; from?: number; className?: string }) {
   const { ref, p } = useProgress(["start end", "start 45%"]);
@@ -140,31 +128,6 @@ export function Unveil({ children, className }: { children: ReactNode; className
   return (
     <div ref={ref} className={cn("overflow-hidden pb-[0.12em]", className)}>
       <motion.div style={{ y, opacity }}>{children}</motion.div>
-    </div>
-  );
-}
-
-/**
- * Un grano de maíz suelto junto al margen, que se mece apenas mientras se baja por su tramo:
- * baja un poco más lento que la página, se corre unos píxeles y gira un cuarto de vuelta.
- * Va en una franja de alto 0 entre secciones, fuera del flujo, y no se puede tocar.
- * `side` dice en qué margen va.
- */
-export function KernelPass({ side = "right", size = 30 }: { side?: "left" | "right"; size?: number }) {
-  const { ref, p } = useProgress(["start end", "end start"], { rest: 0.5 });
-  const dir = side === "right" ? 1 : -1;
-  const x = useTransform(p, [0, 1], [dir * 10, dir * -14]);
-  const y = useTransform(p, [0, 1], [-70, 70]);
-  const rotate = useTransform(p, [0, 1], [dir * -30, dir * 60]);
-  return (
-    <div ref={ref} aria-hidden className="pointer-events-none relative h-0">
-      <motion.svg
-        viewBox="0 0 40 45"
-        style={{ x, y, rotate, width: size, filter: "drop-shadow(0 5px 4px rgb(102 66 41 / 0.2))" }}
-        className={cn("absolute -top-4 overflow-visible", side === "right" ? "right-[6%]" : "left-[6%]")}
-      >
-        <KernelArt />
-      </motion.svg>
     </div>
   );
 }

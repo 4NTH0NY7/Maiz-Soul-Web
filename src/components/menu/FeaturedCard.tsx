@@ -3,7 +3,6 @@ import type { MenuItem } from "@/data/menu";
 import { ArrowIcon } from "@/components/ui/Button";
 import { Price, type PriceLabels } from "@/components/ui/Price";
 import { cn } from "@/lib/cn";
-import { Spin } from "@/components/motion/Scroll";
 
 type FeaturedCardProps = {
   item: MenuItem;
@@ -29,16 +28,14 @@ export function FeaturedCard({ item, name, photo, labels, href, className }: Fea
       )}
     >
       <div className="absolute inset-x-5 -top-10 flex h-40 sm:h-44 items-center justify-center">
-        <Spin className="size-full">
-          <Image
-            src={photo.src}
-            alt=""
-            width={photo.width}
-            height={photo.height}
-            sizes="16rem"
-            className="size-full object-contain drop-shadow-[0_20px_18px_rgb(43_28_18/0.25)] transition-transform duration-500 ease-(--ease-out) [@media(hover:hover)]:group-hover:-translate-y-1.5 [@media(hover:hover)]:group-hover:rotate-[-4deg]"
-          />
-        </Spin>
+        <Image
+          src={photo.src}
+          alt=""
+          width={photo.width}
+          height={photo.height}
+          sizes="16rem"
+          className="size-full object-contain drop-shadow-[0_20px_18px_rgb(43_28_18/0.25)] transition-transform duration-500 ease-(--ease-out) [@media(hover:hover)]:group-hover:-translate-y-1.5 [@media(hover:hover)]:group-hover:rotate-[-4deg]"
+        />
       </div>
 
       <h3 className="text-[1.5rem] leading-[1.1] text-ink">{name}</h3>

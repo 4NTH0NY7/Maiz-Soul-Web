@@ -49,7 +49,7 @@ export function Alma({ lang, dict }: { lang: Locale; dict: Dictionary }) {
     <section
       id="alma"
       aria-labelledby="alma-titulo"
-      className="bg-paper py-14 md:py-24"
+      className="py-14 md:py-24"
     >
       <Container>
         <div className="grid gap-x-16 gap-y-6 md:grid-cols-2 md:items-end">

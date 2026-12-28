@@ -11,14 +11,14 @@ import { Logo } from "@/components/ui/Logo";
 export function About({ dict }: { dict: Dictionary }) {
   const t = dict.about;
   return (
-    <section id="nosotros" aria-labelledby="nosotros-titulo" className="bg-paper py-14 md:py-24">
+    <section id="nosotros" aria-labelledby="nosotros-titulo" className="py-14 md:py-24">
       <Container className="grid gap-x-16 gap-y-12 md:grid-cols-2 md:items-start">
-        <Slide from="left" distance={120} className="flex flex-col gap-5">
+        <div className="flex flex-col gap-5">
           <h2 id="nosotros-titulo" className="font-display text-[1.375rem] leading-tight text-cafe md:text-[1.625rem]">
             {t.label}
           </h2>
           <p className="max-w-[16ch] font-display text-title text-maiz-deep">{t.title}</p>
-        </Slide>
+        </div>
 
         <div className="flex flex-col gap-8">
           <Reveal delay={0.08} className="flex flex-col gap-6">
