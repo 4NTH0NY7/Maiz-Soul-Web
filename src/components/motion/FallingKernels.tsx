@@ -88,7 +88,8 @@ function place(i: number, path: Path | undefined, T: number, v: number) {
   const band = Math.max(k.band * path.vh, top + 160); // franja donde termina de caer, siempre más abajo que la cima
   /* Desde su franja va bajando por la pantalla al ritmo del scroll y llega abajo justo cuando termina de apagarse. */
   const [, gone] = fadeWindow(k, path);
-  const target = band + (LOW * path.vh - band) * (px / Math.max(gone, 1));
+  /* Ya apagado deja de bajar: si siguiera, se saldría por debajo del pie y alargaría la página. */
+  const target = band + (LOW * path.vh - band) * Math.min(px / Math.max(gone, 1), 1);
   const start = path.y0 - px; // su sitio en la portada, visto en pantalla
   const up = clamp01((T - tm.delay) / tm.rise);
   const down = clamp01((T - tm.delay - tm.rise) / tm.fall);
@@ -264,7 +265,8 @@ export function FallingKernels() {
       ref={which === "back" ? layerRef : undefined}
       aria-hidden
       className={cn(
-        "pointer-events-none absolute inset-0 transition-opacity duration-700",
+        // overflow-clip: aunque un grano se pase del borde, nunca agranda la página
+        "pointer-events-none absolute inset-0 overflow-clip transition-opacity duration-700",
         which === "back" ? "-z-10" : "z-30",
         ready ? "opacity-100" : "opacity-0",
       )}
