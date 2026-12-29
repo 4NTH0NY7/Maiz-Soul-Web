@@ -27,7 +27,7 @@ import { cn } from "@/lib/cn";
  *    hacia arriba (con su propio retraso, para que no salten a la vez como un mecanismo), frena en lo alto
  *    y cae hasta su franja de la pantalla abriéndose a su carril. Se completa aunque se deje de scrollear,
  *    así ningún grano se queda parado a medio vuelo. Al volver arriba del todo, regresan a la portada.
- * 2. Desde su franja, la bajada por la página sí acompaña al scroll, hasta el final.
+ * 2. Desde su franja, la bajada por la pantalla sí acompaña al scroll, hasta apagarse antes del café.
  * Además flotan siempre un poco (.kernel-float en globals.css), para que nunca se vean congelados.
  *
  * Arrancan donde estaban en la portada: x/y en % del escenario de los platos ([data-kernel-stage]).
@@ -36,20 +36,25 @@ import { cn } from "@/lib/cn";
  * soft = desenfoque en px (los del centro, como fuera de foco), band = altura en pantalla (fracción) donde terminan de caer,
  * apex = altura en pantalla (px) de la cima del salto: todos llegan arriba, junto al encabezado o tras él.
  * delay / rise / fall = retraso, subida y caída de cada grano (ms ≈ valor × 12, × 2,1 y × 1,9).
- * out = fracción de la página en la que el grano empieza a desaparecer: pasada la mitad se van apagando
- * uno por uno (primero los pequeños del centro, al final los grandes de los costados), cada uno en FADE.
+ * out = turno en que el grano desaparece: se van apagando uno por uno (primero los pequeños del centro,
+ * al final los grandes de los costados) y el último termina de irse antes de llegar a la sección del café.
  * Con "reducir movimiento" se quedan quietos en la portada.
  */
 const KERNELS = [
-  { x: 7, y: 13, s: 34, r: -24, d: 1.4, blur: 0, soft: 0, layer: "front", end: [0.1, 250], band: 0.34, phase: 0, apex: -30, delay: 0, rise: 380, fall: 620, out: 0.76 },
-  { x: 85, y: 6, s: 26, r: 28, d: 0.8, blur: 0, soft: 0, layer: "back", end: [0.86, 380], band: 0.28, phase: 1.7, apex: -50, delay: 8, rise: 420, fall: 680, out: 0.64 },
-  { x: 85, y: 78, s: 46, r: 22, d: 1.9, blur: 2.6, soft: 0, layer: "front", end: [0.9, 170], band: 0.62, phase: 3.1, apex: 10, delay: 4, rise: 360, fall: 600, out: 0.84 },
-  { x: 3, y: 71, s: 24, r: -38, d: 0.6, blur: 0, soft: 0, layer: "back", end: [0.15, 430], band: 0.7, phase: 4.4, apex: 30, delay: 2, rise: 340, fall: 660, out: 0.7 },
-  { x: 49, y: 95, s: 26, r: 42, d: 0.9, blur: 0, soft: 1.6, layer: "back", end: [0.44, 120], band: 0.55, phase: 5.6, apex: 0, delay: 12, rise: 380, fall: 640, out: 0.52 },
-  { x: 62, y: 2, s: 22, r: -12, d: 0.7, blur: 0, soft: 1.4, layer: "back", end: [0.6, 330], band: 0.42, phase: 2.4, apex: -70, delay: 18, rise: 360, fall: 700, out: 0.58 },
+  { x: 7, y: 13, s: 34, r: -24, d: 1.4, blur: 0, soft: 0, layer: "front", end: [0.1, 250], band: 0.3, phase: 0, apex: -30, delay: 0, rise: 380, fall: 620, out: 4 },
+  { x: 85, y: 6, s: 26, r: 28, d: 0.8, blur: 0, soft: 0, layer: "back", end: [0.86, 380], band: 0.22, phase: 1.7, apex: -50, delay: 8, rise: 420, fall: 680, out: 2 },
+  { x: 85, y: 78, s: 46, r: 22, d: 1.9, blur: 2.6, soft: 0, layer: "front", end: [0.9, 170], band: 0.46, phase: 3.1, apex: 10, delay: 4, rise: 360, fall: 600, out: 5 },
+  { x: 3, y: 71, s: 24, r: -38, d: 0.6, blur: 0, soft: 0, layer: "back", end: [0.15, 430], band: 0.52, phase: 4.4, apex: 30, delay: 2, rise: 340, fall: 660, out: 3 },
+  { x: 49, y: 95, s: 26, r: 42, d: 0.9, blur: 0, soft: 1.6, layer: "back", end: [0.44, 120], band: 0.4, phase: 5.6, apex: 0, delay: 12, rise: 380, fall: 640, out: 0 },
+  { x: 62, y: 2, s: 22, r: -12, d: 0.7, blur: 0, soft: 1.4, layer: "back", end: [0.6, 330], band: 0.3, phase: 2.4, apex: -70, delay: 18, rise: 360, fall: 700, out: 1 },
 ] as const;
 
-const FADE = 0.07; // fracción de la página que tarda cada grano en desaparecer
+/* Desaparición, en altos de pantalla de scroll: todos se han ido cuando el café (#cafe) asoma al 80 % de la pantalla.
+   Los apagados se reparten en OUT_SPAN antes de ese punto y cada uno tarda FADE. */
+const OUT_SPAN = 1.3;
+const FADE = 0.4;
+const LOW = 0.95; // altura de pantalla (fracción) a la que llega cada grano al desaparecer
+const RETURN = 160; // px desde arriba: al subir por debajo de aquí, los granos vuelven a la portada
 const BEHIND = 900; // px de scroll desde arriba: los "back" pasan por detrás desde aquí
 /* Los dos granos del centro (los desenfocados, soft > 0) se turnan según la sección por la que pasan:
    cada uno va por delante en las suyas y por detrás en las demás, así nunca están los dos delante a la vez.
@@ -60,7 +65,7 @@ const YIELD_TO: Record<number, number> = { 5: 4 }; // en un cruce entre seccione
 
 type Kernel = (typeof KERNELS)[number];
 /** Inicio y final en px del contenedor, y el scroll total de la página. */
-type Path = { x0: number; y0: number; x1: number; y1: number; scroll: number; vh: number };
+type Path = { x0: number; y0: number; x1: number; y1: number; scroll: number; vh: number; gone: number };
 
 /* Tiempos de la erupción, en segundos. */
 const timing = (k: Kernel) => ({ delay: k.delay * 0.012, rise: k.rise * 0.0021, fall: k.fall * 0.0019 });
@@ -81,8 +86,9 @@ function place(i: number, path: Path | undefined, T: number, v: number) {
   const px = v * path.scroll;
   const top = Math.min(k.apex, path.y0 - 160); // todos suben hasta arriba, también los de abajo
   const band = Math.max(k.band * path.vh, top + 160); // franja donde termina de caer, siempre más abajo que la cima
-  const end = path.y1 - path.scroll; // dónde queda en pantalla al llegar al final de la página
-  const target = band + (end - band) * (px / path.scroll); // su franja, que va bajando con el scroll
+  /* Desde su franja va bajando por la pantalla al ritmo del scroll y llega abajo justo cuando termina de apagarse. */
+  const [, gone] = fadeWindow(k, path);
+  const target = band + (LOW * path.vh - band) * (px / Math.max(gone, 1));
   const start = path.y0 - px; // su sitio en la portada, visto en pantalla
   const up = clamp01((T - tm.delay) / tm.rise);
   const down = clamp01((T - tm.delay - tm.rise) / tm.fall);
@@ -92,7 +98,14 @@ function place(i: number, path: Path | undefined, T: number, v: number) {
       : start + (top - start) * easeOutQuad(up); // sale disparado y frena arriba
   /* Se abre a su carril mientras sube y está arriba: cuando vuelve a aparecer ya viene por su lado. */
   const side = easeInOutSine(clamp01((T - tm.delay - 0.12) / (tm.rise + tm.fall * 0.6)));
-  return { x: path.x0 + (path.x1 - path.x0) * side, y: sy + px };
+  const sway = 14 * k.d * Math.sin((px / path.vh) * Math.PI * 0.9 + k.phase) * clamp01(px / path.vh); // se mece al caer
+  return { x: path.x0 + (path.x1 - path.x0) * side + sway, y: sy + px };
+}
+
+/** Px de scroll en que el grano empieza a apagarse y en que ya no se ve. */
+function fadeWindow(k: Kernel, path: Path) {
+  const start = path.gone - (OUT_SPAN - (k.out * (OUT_SPAN - FADE)) / 5) * path.vh;
+  return [start, start + FADE * path.vh] as const;
 }
 
 /** ¿Va este grano del centro por delante, por la sección en la que está? */
@@ -132,7 +145,12 @@ function Grain({
   /* Pasada la mitad de la página se apaga poco a poco (fade). Los "front", siempre delante. Los "back" salen por delante de todo y pasan por detrás de textos y fotos
      en cuanto empiezan a caer (o al pasar BEHIND, si se abrió la página ya bajada). */
   const opacity = useTransform([t, s], ([T, v]: number[]) => {
-    const fade = 1 - clamp01((v - k.out) / FADE);
+    const path = paths.current[i];
+    let fade = 1;
+    if (path) {
+      const [a, b] = fadeWindow(k, path);
+      fade = 1 - clamp01((v * path.scroll - a) / (b - a));
+    }
     if (k.layer === "front") return copy === "front" ? fade : 0;
     let behind = T >= tm.delay + tm.rise + tm.fall * 0.15 || v * (paths.current[i]?.scroll ?? 0) >= BEHIND;
     if (behind && k.soft && midFront(i, paths.current[i], sections.current, T, v)) {
@@ -178,7 +196,9 @@ export function FallingKernels() {
   const launched = useRef(false);
   const flight = useRef<AnimationPlaybackControls | null>(null);
 
-  /* Dispara la erupción al empezar a bajar y la deshace al volver arriba del todo; la animación sigue sola. */
+  /* Dispara la erupción al empezar a bajar y la deshace al volver arriba; la animación sigue sola.
+     El regreso empieza ya al acercarse a la portada subiendo (RETURN px) y es rápido, para que al llegar
+     arriba los granos ya estén en los platos. */
   const launch = (go: boolean) => {
     if (go === launched.current) return;
     launched.current = go;
@@ -186,10 +206,13 @@ export function FallingKernels() {
     const now = t.get();
     flight.current = go
       ? animate(t, TOTAL, { duration: TOTAL - now, ease: "linear" })
-      : animate(t, 0, { duration: now * 0.6, ease: "linear" });
+      : animate(t, 0, { duration: Math.min(now, TOTAL) * 0.28, ease: "linear" });
   };
   useMotionValueEvent(scrollY, "change", (v) => {
-    if (!reduce) launch(v > 2);
+    if (reduce) return;
+    const goingUp = v < (scrollY.getPrevious() ?? v);
+    if (goingUp && v < RETURN) launch(false);
+    else if (!goingUp && v > 2) launch(true);
   });
 
   useEffect(() => {
@@ -200,6 +223,8 @@ export function FallingKernels() {
       if (!stage) return;
       const w = wrap.getBoundingClientRect();
       const st = stage.getBoundingClientRect();
+      const cafeEl = wrap.querySelector("#cafe");
+      const cafe = cafeEl ? cafeEl.getBoundingClientRect().top - w.top : w.height;
       paths.current = KERNELS.map((k) => ({
         x0: st.left - w.left + (k.x / 100) * st.width,
         y0: st.top - w.top + (k.y / 100) * st.height,
@@ -207,6 +232,7 @@ export function FallingKernels() {
         y1: w.height - k.end[1],
         scroll: Math.max(document.documentElement.scrollHeight - window.innerHeight, 1),
         vh: window.innerHeight,
+        gone: cafe - 0.8 * window.innerHeight,
       }));
       // Vuelve a calcular con las medidas nuevas.
       sections.current = [...wrap.querySelectorAll(":scope > main > section")].map((el) => {
