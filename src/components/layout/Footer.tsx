@@ -3,6 +3,14 @@ import type { Dictionary } from "@/i18n/dictionary";
 import { Container } from "./Container";
 import { Logo } from "@/components/ui/Logo";
 import { Rise } from "@/components/motion/Scroll";
+import { cacheLife } from "next/cache";
+
+/** Año en curso para el copyright: se calcula en el servidor y se renueva una vez al día. */
+async function CopyrightYear() {
+  "use cache";
+  cacheLife("days");
+  return <>{new Date().getFullYear()}</>;
+}
 
 /** Cierre: la frase de la casa y la firma a todo el ancho. Los datos de contacto quedan en "Visítanos", justo arriba. */
 export function Footer({ dict }: { dict: Dictionary }) {
@@ -23,7 +31,9 @@ export function Footer({ dict }: { dict: Dictionary }) {
           </Rise>
         </div>
         <div className="mt-6 flex flex-col gap-2 text-[0.8125rem] text-ink-soft sm:flex-row sm:justify-between">
-          <span>{brand.fullName}</span>
+          <span>
+            © <CopyrightYear /> {brand.fullName}. {dict.footer.rights}
+          </span>
           <span>{dict.footer.credits}</span>
         </div>
       </Container>

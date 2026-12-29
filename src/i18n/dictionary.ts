@@ -94,6 +94,7 @@ const es = {
   footer: {
     closing: "Hecho con alma, como la comida de Tía Yaya.",
     credits: "Identidad de marca por OnBoard Marketing Solutions",
+    rights: "Todos los derechos reservados.",
   },
 };
 
@@ -192,6 +193,7 @@ const en: Dictionary = {
   footer: {
     closing: "Made with soul, like Tía Yaya's cooking.",
     credits: "Brand identity by OnBoard Marketing Solutions",
+    rights: "All rights reserved.",
   },
 };
 
